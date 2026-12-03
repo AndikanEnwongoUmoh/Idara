@@ -1,5 +1,13 @@
 "use strict";
 
+const preventImageSave = (event) => {
+  if (event.target instanceof Element && event.target.closest("img")) {
+    event.preventDefault();
+  }
+};
+document.addEventListener("contextmenu", preventImageSave, true);
+document.addEventListener("dragstart", preventImageSave, true);
+
 document.addEventListener("DOMContentLoaded", () => {
   /* ---- Scroll progress bar ---- */
   const progressBar = document.getElementById("progress-bar");
@@ -122,13 +130,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfNext = document.querySelector(".portfolio-pdf-nav.next");
   const pdfClose = document.querySelector(".portfolio-pdf-close");
   const pdfScroll = document.querySelector(".portfolio-pdf-scroll");
+  const pdfExpand = document.querySelector(".portfolio-pdf-expand");
+  const pdfFullPages = document.querySelector(".portfolio-pdf-full-pages");
+  const pdfViewer = document.querySelector(".portfolio-pdf-viewer");
+  const pdfBackdrop = document.querySelector("[data-close-pdf-modal]");
   const pdfDetailsColumn = document.querySelector(".portfolio-pdf-details");
   const pdfModalWindow = pdfModal && pdfModal.querySelector(".portfolio-pdf-modal-window");
 
-  if (pdfModal && pdfPage && pdfLabel && pdfTitle && pdfDescription && pdfPrev && pdfNext && pdfClose && pdfScroll && pdfDetailsColumn && pdfModalWindow) {
+  if (
+    pdfModal &&
+    pdfPage &&
+    pdfLabel &&
+    pdfTitle &&
+    pdfDescription &&
+    pdfPrev &&
+    pdfNext &&
+    pdfClose &&
+    pdfScroll &&
+    pdfExpand &&
+    pdfFullPages &&
+    pdfViewer &&
+    pdfBackdrop &&
+    pdfDetailsColumn &&
+    pdfModalWindow
+  ) {
     let modalPages = [];
     let modalIndex = 0;
     let lastTrigger = null;
+    let swipeStart = null;
 
     function sizePdfModal() {
       if (!pdfModal.classList.contains("is-open")) return;
@@ -158,7 +187,46 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!modalPages.length) return;
       pdfPage.src = modalPages[modalIndex];
       pdfPage.alt = `${pdfTitle.textContent} \u2013 page ${modalIndex + 1} of ${modalPages.length}`;
-      if (pdfScroll) pdfScroll.scrollTop = 0;
+      pdfScroll.scrollTop = 0;
+    }
+
+    function renderFullPdfPages() {
+      const pages = modalPages.map((src, index) => {
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = `${pdfTitle.textContent} \u2013 page ${index + 1} of ${modalPages.length}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        return image;
+      });
+      pdfFullPages.replaceChildren(...pages);
+    }
+
+    function updatePdfExpandControl() {
+      const expanded = pdfModal.classList.contains("is-image-expanded");
+      pdfExpand.disabled =
+        !window.matchMedia("(max-width: 767px)").matches || !modalPages.length;
+      pdfExpand.setAttribute("aria-pressed", String(expanded));
+      pdfExpand.setAttribute(
+        "aria-label",
+        expanded ? "Return to project details" : "View all images full size",
+      );
+    }
+
+    function setFullImageView(expanded, restoreFocus = true) {
+      if (expanded && pdfExpand.disabled) return;
+
+      if (expanded) renderFullPdfPages();
+      pdfModal.classList.toggle("is-image-expanded", expanded);
+      pdfExpand.hidden = expanded;
+      pdfFullPages.hidden = !expanded;
+      pdfScroll.scrollTop = 0;
+      updatePdfExpandControl();
+      sizePdfModal();
+
+      if (restoreFocus) {
+        (expanded ? pdfClose : pdfExpand).focus();
+      }
     }
 
     function openPdfModal(button) {
@@ -185,8 +253,13 @@ document.addEventListener("DOMContentLoaded", () => {
       pdfPrev.hidden = pdfNext.hidden = modalPages.length < 2;
       renderPdfModalPage();
 
+      pdfModal.classList.remove("is-image-expanded");
+      pdfExpand.hidden = false;
+      pdfFullPages.hidden = true;
+      pdfFullPages.replaceChildren();
       pdfModal.classList.add("is-open");
       pdfModal.setAttribute("aria-hidden", "false");
+      updatePdfExpandControl();
       document.body.classList.add("portfolio-modal-open");
       document.body.style.overflow = "hidden";
       pdfDetailsColumn.scrollTop = 0;
@@ -196,7 +269,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closePdfModal() {
       pdfModal.classList.remove("is-open");
+      pdfModal.classList.remove("is-image-expanded");
       pdfModal.setAttribute("aria-hidden", "true");
+      pdfExpand.hidden = false;
+      pdfFullPages.hidden = true;
+      pdfFullPages.replaceChildren();
+      updatePdfExpandControl();
       document.body.classList.remove("portfolio-modal-open");
       document.body.style.overflow = "";
       if (lastTrigger) lastTrigger.focus();
@@ -208,17 +286,82 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPdfModalPage();
     }
 
+    pdfExpand.addEventListener("click", () => {
+      setFullImageView(!pdfModal.classList.contains("is-image-expanded"));
+    });
+
+    pdfScroll.addEventListener("click", (event) => {
+      if (
+        pdfModal.classList.contains("is-image-expanded") &&
+        (event.target === pdfScroll || event.target === pdfFullPages)
+      ) {
+        setFullImageView(false);
+      }
+    });
+
+    pdfViewer.addEventListener("click", (event) => {
+      if (
+        pdfModal.classList.contains("is-image-expanded") &&
+        event.target === pdfViewer
+      ) {
+        setFullImageView(false);
+      }
+    });
+
+    pdfBackdrop.addEventListener("click", () => {
+      if (pdfModal.classList.contains("is-image-expanded")) {
+        setFullImageView(false);
+      } else {
+        closePdfModal();
+      }
+    });
+
+    pdfScroll.addEventListener("pointerdown", (event) => {
+      if (
+        pdfModal.classList.contains("is-image-expanded") ||
+        !event.isPrimary ||
+        (event.pointerType === "mouse" && event.button !== 0)
+      ) {
+        return;
+      }
+      swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+    });
+
+    pdfScroll.addEventListener("pointerup", (event) => {
+      const start = swipeStart;
+      swipeStart = null;
+      if (!start || start.pointerId !== event.pointerId) return;
+
+      const deltaX = event.clientX - start.x;
+      const deltaY = event.clientY - start.y;
+      if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+        return;
+      }
+      stepPdfModal(deltaX < 0 ? 1 : -1);
+    });
+
+    pdfScroll.addEventListener("pointercancel", () => {
+      swipeStart = null;
+    });
+
     pdfPrev.addEventListener("click", () => stepPdfModal(-1));
     pdfNext.addEventListener("click", () => stepPdfModal(1));
     pdfClose.addEventListener("click", closePdfModal);
     pdfPage.addEventListener("load", sizePdfModal);
-    window.addEventListener("resize", sizePdfModal);
+    window.addEventListener("resize", () => {
+      if (
+        !window.matchMedia("(max-width: 767px)").matches &&
+        pdfModal.classList.contains("is-image-expanded")
+      ) {
+        setFullImageView(false, false);
+      }
+      updatePdfExpandControl();
+      sizePdfModal();
+    });
 
     document.querySelectorAll(".portfolio-pdf-trigger").forEach((button) => {
       button.addEventListener("click", () => openPdfModal(button));
     });
-
-    document.querySelector("[data-close-pdf-modal]").addEventListener("click", closePdfModal);
 
     document.addEventListener("keydown", (event) => {
       if (!pdfModal.classList.contains("is-open")) return;

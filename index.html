@@ -150,6 +150,9 @@
           max-width: 100%;
           height: auto;
           display: block;
+          user-select: none;
+          -webkit-user-drag: none;
+          -webkit-touch-callout: none;
         }
 
         a {
@@ -3821,6 +3824,17 @@
     ></script>
     <script>
       "use strict";
+
+      const preventImageSave = (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest("img")
+        ) {
+          event.preventDefault();
+        }
+      };
+      document.addEventListener("contextmenu", preventImageSave, true);
+      document.addEventListener("dragstart", preventImageSave, true);
 
       /* ---- Scroll progress bar ---- */
       const progressBar = document.getElementById("progress-bar");

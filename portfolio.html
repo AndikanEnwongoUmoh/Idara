@@ -64,6 +64,12 @@
         display: block;
       }
 
+      img {
+        user-select: none;
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
+      }
+
       a {
         color: inherit;
         text-decoration: none;
@@ -693,6 +699,28 @@
         height: 100%;
         overflow-y: auto;
         padding: 1.2rem;
+        touch-action: pan-y;
+      }
+      .portfolio-pdf-expand {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: zoom-in;
+      }
+      .portfolio-pdf-expand[hidden],
+      .portfolio-pdf-full-pages[hidden] {
+        display: none;
+      }
+      .portfolio-pdf-full-pages {
+        display: flex;
+        flex-direction: column;
+      }
+      .portfolio-pdf-full-pages img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 0.75rem;
       }
       .portfolio-pdf-page {
         width: 100%;
@@ -804,6 +832,31 @@
         }
         .portfolio-pdf-details {
           padding: 1.4rem 1.2rem;
+        }
+        .portfolio-pdf-modal.is-image-expanded {
+          padding: 0;
+        }
+        .portfolio-pdf-modal.is-image-expanded .portfolio-pdf-modal-window {
+          width: 100vw;
+          height: 100vh !important;
+          height: 100dvh !important;
+          max-height: 100vh;
+          max-height: 100dvh;
+          border-radius: 0;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .portfolio-pdf-modal.is-image-expanded .portfolio-pdf-details {
+          display: none;
+        }
+        .portfolio-pdf-modal.is-image-expanded .portfolio-pdf-scroll {
+          padding: 3.5rem 0 0.75rem;
+        }
+        .portfolio-pdf-modal.is-image-expanded .portfolio-pdf-nav {
+          display: none;
+        }
+        .portfolio-pdf-modal.is-image-expanded .portfolio-pdf-full-pages img {
+          border-radius: 0;
         }
       }
 
@@ -2022,12 +2075,20 @@
             ←
           </button>
           <div class="portfolio-pdf-scroll">
-            <img
-              class="portfolio-pdf-page"
-              id="portfolioPdfPage"
-              src=""
-              alt="Project preview"
-            />
+            <button
+              class="portfolio-pdf-expand"
+              type="button"
+              aria-label="View full image"
+              aria-pressed="false"
+            >
+              <img
+                class="portfolio-pdf-page"
+                id="portfolioPdfPage"
+                src=""
+                alt="Project preview"
+              />
+            </button>
+            <div class="portfolio-pdf-full-pages" hidden></div>
           </div>
           <button
             class="portfolio-pdf-nav next"
