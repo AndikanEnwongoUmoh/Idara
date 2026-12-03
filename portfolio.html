@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Idara's E-Business Hub</title>
+    <meta
+      name="description"
+      content="Selected work from Idara's E-Business Hub: brand kits, study materials and digital products designed to look polished and sell."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --c-primary: #3a2f4a;
+        --c-bg: #faf6f1;
+        --c-gold: #d4af72;
+        --c-blush: #f2d4e0;
+        --c-blue: #d6e8f0;
+        --c-mist: #e8eff5;
+        --c-gold-dark: #b8923a;
+        --c-gold-light: #f0d49a;
+        --c-primary-light: #5a4870;
+        --c-text: #2a1f3a;
+        --c-text-muted: #6b5f7a;
+        --c-white: #ffffff;
+        --shadow-soft: 0 4px 24px rgba(58, 47, 74, 0.08);
+        --shadow-deep: 0 16px 64px rgba(58, 47, 74, 0.16);
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-xl: 40px;
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "DM Sans", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--c-bg);
+        color: var(--c-text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      img,
+      video,
+      iframe {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1200px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .label-tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-gold);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 600;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-gold {
+        background: linear-gradient(
+          135deg,
+          var(--c-gold) 0%,
+          var(--c-gold-light) 50%,
+          var(--c-gold) 100%
+        );
+        color: var(--c-primary);
+        box-shadow: 0 8px 24px rgba(212, 175, 114, 0.3);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(58, 47, 74, 0.18);
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--c-primary);
+      }
+
+      #progress-bar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--c-gold),
+          var(--c-blush),
+          var(--c-blue)
+        );
+        transform-origin: left center;
+        transform: scaleX(0);
+        z-index: 999;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(18px);
+        background: rgba(250, 246, 241, 0.78);
+        border-bottom: 1px solid rgba(58, 47, 74, 0.08);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 74px;
+        gap: 1.5rem;
+      }
+
+      .nav-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 700;
+        color: var(--c-primary);
+      }
+
+      .nav-logo-mark {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--c-blush),
+          var(--c-blue),
+          var(--c-gold-light)
+        );
+        box-shadow: 0 8px 24px rgba(58, 47, 74, 0.12);
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        font-size: 0.94rem;
+        color: var(--c-text-muted);
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.28rem;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--c-gold), var(--c-primary));
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.25s ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-toggle {
+        display: none;
+        border: 1px solid rgba(58, 47, 74, 0.12);
+        background: rgba(255, 255, 255, 0.5);
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        color: var(--c-primary);
+      }
+
+      .nav-mobile {
+        display: none;
+        flex-direction: column;
+        gap: 0.9rem;
+        padding: 1rem 1.2rem 1.3rem;
+        border-top: 1px solid rgba(58, 47, 74, 0.08);
+        background: rgba(255, 255, 255, 0.85);
+      }
+
+      .nav-mobile.open {
+        display: flex;
+      }
+
+      .nav-mobile a {
+        color: var(--c-primary);
+      }
+
+      .portfolio-hero {
+        position: relative;
+        padding: 6rem 0 3rem;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(242, 212, 224, 0.72),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(214, 232, 240, 0.8),
+            transparent 34%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(212, 175, 114, 0.08),
+            rgba(250, 246, 241, 0)
+          );
+      }
+
+      .portfolio-hero-inner {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .hero-copy h1 {
+        margin-top: 0.7rem;
+        font-family: var(--font-serif);
+        font-size: clamp(2.8rem, 6vw, 5.3rem);
+        line-height: 0.95;
+        color: var(--c-primary);
+        letter-spacing: -0.04em;
+      }
+
+      .hero-copy p {
+        margin-top: 1rem;
+        max-width: 38rem;
+        font-size: 1.05rem;
+        color: var(--c-text-muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.6rem;
+      }
+
+      .hero-highlight {
+        position: relative;
+        padding: 1.1rem;
+        border-radius: 2rem;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(58, 47, 74, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .mini-board {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .mini-tile {
+        min-height: 140px;
+        border-radius: 1.2rem;
+        display: flex;
+        align-items: end;
+        padding: 1rem;
+        font-weight: 700;
+        color: var(--c-primary);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+      }
+
+      .mini-tile:nth-child(1) {
+        background: linear-gradient(
+          135deg,
+          rgba(242, 212, 224, 0.95),
+          rgba(214, 232, 240, 0.9)
+        );
+      }
+
+      .mini-tile:nth-child(2) {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 114, 0.3),
+          rgba(242, 212, 224, 0.7)
+        );
+      }
+
+      .mini-tile:nth-child(3) {
+        background: linear-gradient(
+          135deg,
+          rgba(214, 232, 240, 0.8),
+          rgba(212, 175, 114, 0.25)
+        );
+      }
+
+      .mini-tile:nth-child(4) {
+        background: linear-gradient(
+          135deg,
+          rgba(242, 212, 224, 0.7),
+          rgba(212, 175, 114, 0.2)
+        );
+      }
+
+      .mini-tile:nth-child(5) {
+        background: linear-gradient(
+          135deg,
+          rgba(214, 232, 240, 0.8),
+          rgba(212, 175, 114, 0.25)
+        );
+      }
+
+      .mini-tile:nth-child(6) {
+        background: linear-gradient(
+          135deg,
+          rgba(242, 212, 224, 0.7),
+          rgba(212, 175, 114, 0.2)
+        );
+      }
+      .mini-tile:nth-child(7) {
+        background: linear-gradient(
+          135deg,
+          rgba(214, 232, 240, 0.8),
+          rgba(212, 175, 114, 0.25)
+        );
+      }
+      .mini-tile:nth-child(8) {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 114, 0.3),
+          rgba(242, 212, 224, 0.7)
+        );
+      }
+      .portfolio-gallery {
+        padding: 1rem 0 4rem;
+      }
+
+      .portfolio-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+      }
+      .portfolio-filters[hidden] {
+        display: none;
+      }
+      .filter-chip {
+        border: 1px solid rgba(58, 47, 74, 0.15);
+        background: rgba(255, 255, 255, 0.6);
+        color: var(--c-primary);
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .filter-chip:hover {
+        border-color: var(--c-gold);
+      }
+      .filter-chip[aria-pressed="true"] {
+        background: var(--c-primary);
+        border-color: var(--c-primary);
+        color: var(--c-white);
+      }
+      .filter-chip:focus-visible,
+      .portfolio-toggle:focus-visible,
+      .portfolio-pdf-close:focus-visible,
+      .portfolio-pdf-nav:focus-visible {
+        outline: 2px solid var(--c-gold);
+        outline-offset: 2px;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: 1.75rem;
+      }
+
+      .portfolio-item {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(58, 47, 74, 0.06);
+        border-radius: 1.6rem;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .portfolio-item[hidden] {
+        display: none;
+      }
+      .portfolio-item:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-deep);
+      }
+
+      .portfolio-toggle {
+        display: block;
+        width: 100%;
+        height: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        color: inherit;
+      }
+
+      .portfolio-preview {
+        position: relative;
+        overflow: hidden;
+        background: var(--c-mist);
+      }
+      .portfolio-preview img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: top;
+        transition: transform 0.6s ease;
+      }
+      .portfolio-item:hover .portfolio-preview img {
+        transform: scale(1.03);
+      }
+      .portfolio-view {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--c-primary);
+        border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        opacity: 0;
+        transform: translateY(6px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .portfolio-item:hover .portfolio-view,
+      .portfolio-toggle:focus-visible .portfolio-view {
+        opacity: 1;
+        transform: none;
+      }
+      @media (hover: none) {
+        .portfolio-view {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .portfolio-info {
+        padding: 1.3rem 1.4rem 1.5rem;
+      }
+      .portfolio-info .label-tag {
+        margin-bottom: 0.4rem;
+      }
+      .portfolio-info h3 {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        font-size: clamp(1.6rem, 2vw, 2rem);
+        color: var(--c-primary);
+        line-height: 1.1;
+      }
+      .portfolio-info p {
+        margin-top: 0.5rem;
+        color: var(--c-text-muted);
+        font-size: 0.92rem;
+      }
+      .portfolio-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+      .portfolio-tags span {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--c-primary-light);
+        background: var(--c-mist);
+        border-radius: 999px;
+        padding: 0.25rem 0.7rem;
+      }
+
+      .portfolio-cta {
+        padding: 0 0 5rem;
+      }
+      .portfolio-cta-card {
+        text-align: center;
+        padding: 3.5rem 1.5rem;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(242, 212, 224, 0.7),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(214, 232, 240, 0.8),
+            transparent 40%
+          ),
+          var(--c-white);
+        border: 1px solid rgba(58, 47, 74, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+      .portfolio-cta-card h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--c-primary);
+        line-height: 1.05;
+        margin: 0.6rem 0 0.8rem;
+      }
+      .portfolio-cta-card p {
+        max-width: 34rem;
+        margin: 0 auto 1.6rem;
+        color: var(--c-text-muted);
+      }
+
+      .portfolio-pdf-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+      .portfolio-pdf-modal.is-open {
+        display: flex;
+      }
+      .portfolio-pdf-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(42, 31, 58, 0.55);
+        backdrop-filter: blur(8px);
+      }
+      .portfolio-pdf-modal-window {
+        position: relative;
+        z-index: 1;
+        width: min(1040px, calc(100vw - 2rem));
+        height: auto;
+        max-height: min(88vh, 820px);
+        background: var(--c-white);
+        border: 1px solid rgba(58, 47, 74, 0.08);
+        border-radius: 2rem;
+        box-shadow: 0 30px 80px rgba(42, 31, 58, 0.28);
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        overflow: hidden;
+      }
+      .portfolio-pdf-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid rgba(58, 47, 74, 0.08);
+        border-radius: 50%;
+        background: rgba(250, 246, 241, 0.95);
+        color: var(--c-primary);
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+        z-index: 3;
+      }
+      .portfolio-pdf-viewer {
+        position: relative;
+        min-height: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(58, 47, 74, 0.03),
+          rgba(58, 47, 74, 0.08)
+        );
+      }
+      .portfolio-pdf-scroll {
+        height: 100%;
+        overflow-y: auto;
+        padding: 1.2rem;
+      }
+      .portfolio-pdf-page {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 1rem;
+        background: var(--c-white);
+        box-shadow: var(--shadow-soft);
+      }
+      .portfolio-pdf-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2.5rem;
+        height: 2.5rem;
+        border: none;
+        border-radius: 50%;
+        background: rgba(42, 31, 58, 0.8);
+        color: var(--c-white);
+        font-size: 1.2rem;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .portfolio-pdf-nav.prev {
+        left: 0.8rem;
+      }
+      .portfolio-pdf-nav.next {
+        right: 0.8rem;
+      }
+
+      .portfolio-pdf-details {
+        padding: 2.6rem 2rem 2rem;
+        overflow-y: auto;
+        min-height: 0;
+      }
+      .portfolio-pdf-details .label-tag {
+        margin-bottom: 0.6rem;
+      }
+      .portfolio-pdf-details h3 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.9rem, 2.4vw, 2.4rem);
+        line-height: 1.05;
+        color: var(--c-primary);
+        margin: 0 0 1.2rem;
+      }
+      .project-body .summary {
+        color: var(--c-text-muted);
+        font-size: 0.98rem;
+        margin-bottom: 1.4rem;
+      }
+      .project-body h4 {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-gold-dark);
+        margin: 0 0 0.8rem;
+      }
+      .project-body dl {
+        margin: 0 0 1.4rem;
+      }
+      .project-body dt {
+        font-weight: 600;
+        color: var(--c-primary);
+        font-size: 0.95rem;
+      }
+      .project-body dd {
+        margin: 0 0 0.85rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid rgba(58, 47, 74, 0.07);
+        color: var(--c-text-muted);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .project-body dd:last-child {
+        border-bottom: none;
+      }
+      .project-body .ideal {
+        background: linear-gradient(
+          135deg,
+          rgba(242, 212, 224, 0.5),
+          rgba(214, 232, 240, 0.5)
+        );
+        border-radius: 1rem;
+        padding: 1rem 1.2rem;
+        font-size: 0.9rem;
+        color: var(--c-text);
+        margin-bottom: 1.4rem;
+      }
+      .project-body .ideal strong {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-gold-dark);
+        margin-bottom: 0.3rem;
+      }
+      .project-body .btn {
+        width: 100%;
+      }
+
+      @media (max-width: 767px) {
+        .portfolio-pdf-modal {
+          padding: 0.75rem;
+        }
+        .portfolio-pdf-modal-window {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+        .portfolio-pdf-details {
+          padding: 1.4rem 1.2rem;
+        }
+      }
+
+      footer {
+        padding: 2rem 0 3rem;
+        color: var(--c-text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid rgba(58, 47, 74, 0.08);
+        padding-top: 1.5rem;
+      }
+
+      @media (max-width: 980px) {
+        .portfolio-hero-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .portfolio-hero {
+          padding-top: 4.5rem;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --c-bg: #1e1826;
+          --c-white: #2a2138;
+          --c-text: #ede8f5;
+          --c-text-muted: #a89cbd;
+          --c-mist: #2c2440;
+          --c-blush: rgba(242, 212, 224, 0.08);
+        }
+
+        header {
+          background: rgba(30, 24, 38, 0.88);
+          border-bottom-color: rgba(237, 232, 245, 0.08);
+        }
+
+        .nav-logo,
+        .nav-links a {
+          color: var(--c-gold-dark);
+        }
+
+        .nav-logo {
+          color: var(--c-gold);
+        }
+
+        .nav-toggle {
+          border-color: rgba(237, 232, 245, 0.16);
+          background: rgba(42, 33, 56, 0.8);
+          color: var(--c-text);
+        }
+
+        .nav-mobile {
+          border-top-color: rgba(237, 232, 245, 0.08);
+          background: rgba(30, 24, 38, 0.96);
+        }
+
+        .nav-mobile a {
+          color: var(--c-text);
+        }
+
+        .btn-outline {
+          border-color: rgba(237, 232, 245, 0.2);
+          background: rgba(42, 33, 56, 0.55);
+          color: var(--c-text);
+        }
+
+        .portfolio-hero {
+          background:
+            radial-gradient(
+              circle at top left,
+              rgba(242, 212, 224, 0.08),
+              transparent 30%
+            ),
+            radial-gradient(
+              circle at bottom right,
+              rgba(214, 232, 240, 0.08),
+              transparent 34%
+            );
+        }
+
+        .hero-copy h1,
+        .portfolio-info h3,
+        .portfolio-cta-card h2,
+        .portfolio-pdf-details h3,
+        .project-body dt {
+          color: var(--c-gold-dark);
+        }
+
+        .hero-highlight {
+          background: rgba(42, 33, 56, 0.75);
+          border-color: rgba(237, 232, 245, 0.08);
+        }
+
+        .mini-tile {
+          color: var(--c-text);
+        }
+
+        .filter-chip {
+          border-color: rgba(237, 232, 245, 0.16);
+          background: rgba(42, 33, 56, 0.8);
+          color: var(--c-text);
+        }
+
+        .portfolio-item {
+          background: rgba(42, 33, 56, 0.9);
+          border-color: rgba(237, 232, 245, 0.08);
+        }
+
+        .portfolio-tags span {
+          color: var(--c-text-muted);
+        }
+
+        .portfolio-view {
+          background: rgba(42, 33, 56, 0.96);
+          color: var(--c-text);
+        }
+
+        .portfolio-cta-card {
+          border-color: rgba(237, 232, 245, 0.08);
+        }
+
+        .portfolio-pdf-modal-window {
+          border-color: rgba(237, 232, 245, 0.08);
+        }
+
+        .portfolio-pdf-close {
+          border-color: rgba(237, 232, 245, 0.12);
+          background: rgba(42, 33, 56, 0.96);
+          color: var(--c-text);
+        }
+
+        .project-body .ideal {
+          background: linear-gradient(
+            135deg,
+            rgba(242, 212, 224, 0.08),
+            rgba(214, 232, 240, 0.08)
+          );
+        }
+
+        .footer-inner {
+          border-top-color: rgba(237, 232, 245, 0.08);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress-bar" aria-hidden="true"></div>
+
+    <header role="banner">
+      <nav id="navbar" aria-label="Main navigation">
+        <div class="container nav-inner">
+          <a href="index.html" class="nav-logo" aria-label="Idara home page">
+            <span class="nav-logo-mark">D</span>
+            <span>Dara M</span>
+          </a>
+
+          <div class="nav-links" role="list">
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+
+          <a href="index.html#contact" class="btn btn-gold">Work With Me ✦</a>
+
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navMobile"
+            aria-label="Open navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+
+        <div class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
+          <a href="index.html#about">About</a>
+          <a href="index.html#services">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="index.html#contact" class="btn btn-gold">Work With Me ✦</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section
+        class="portfolio-hero"
+        aria-label="Portfolio showcase introduction"
+      >
+        <div class="container portfolio-hero-inner">
+          <div class="hero-copy">
+            <div class="label-tag">Portfolio</div>
+            <h1>Curated stories, learning tools, and brand moments.</h1>
+            <p>
+              Every piece is designed to feel polished, intentional, and easy to
+              explore. Select a project to see the full piece and exactly what’s
+              included.
+            </p>
+            <div class="hero-actions">
+              <a href="#gallery" class="btn btn-gold">Explore the collection</a>
+              <a href="index.html#contact" class="btn btn-outline"
+                >Book a project</a
+              >
+            </div>
+          </div>
+
+          <div class="hero-highlight" aria-hidden="true">
+            <div class="mini-board">
+              <div class="mini-tile">Study Guides</div>
+              <div class="mini-tile">Workbooks</div>
+              <div class="mini-tile">Question Banks</div>
+              <div class="mini-tile">Brand Kits</div>
+              <div class="mini-tile">Flashcards</div>
+              <div class="mini-tile">Logo design</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="gallery"
+        class="portfolio-gallery"
+        aria-label="Selected work"
+      >
+        <div class="container">
+          <div
+            class="portfolio-filters"
+            id="portfolioFilters"
+            role="group"
+            aria-label="Filter projects"
+            hidden
+          ></div>
+
+          <!-- To add a project: copy one <article> below, then change the image paths, text and the <template>. -->
+          <div class="work-grid">
+            <article class="portfolio-item" data-category="Brand Kits">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="View Mini Starter Brand Kit project"
+                data-label="Brand Kits"
+                data-title="Mini Starter Brand Kit"
+                data-pages='["./images/web/mini-brand-kit-full.jpg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/web/mini-brand-kit-thumb.jpg"
+                    alt="Mini Starter Brand Kit presentation board"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Brand Kits</div>
+                  <h3>Mini Brand Kit</h3>
+                  <p>
+                    A simple yet versatile branding package designed to give
+                    your business a cohesive and professional visual identity.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Logo</span><span>Palette</span><span>Typography</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A simple yet versatile branding package designed to give your
+                  business a cohesive and professional visual identity.
+                </p>
+                <h4>What’s included</h4>
+                <dl>
+                  <dt>Primary Logo</dt>
+                  <dd>One main logo tailored to your brand identity.</dd>
+                  <dt>Alternative Logos</dt>
+                  <dd>1–2 variations for different uses and layouts.</dd>
+                  <dt>Colour Palette</dt>
+                  <dd>
+                    A coordinated selection of colours that reflect your brand’s
+                    personality.
+                  </dd>
+                  <dt>Typography</dt>
+                  <dd>
+                    A complementary font pairing for consistent branding across
+                    your materials.
+                  </dd>
+                </dl>
+                <p class="ideal">
+                  <strong>Ideal for</strong>Startups, small businesses,
+                  entrepreneurs, and content creators looking to establish a
+                  recognizable, cohesive brand identity without investing in a
+                  full branding package.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Brand Kits">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="View Full Starter Brand Kit project"
+                data-label="Brand Kits"
+                data-title="Full Starter Brand Kit"
+                data-pages='["./images/web/full-brand-kit-full.jpg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/web/full-brand-kit-thumb.jpg"
+                    alt="Full Starter Brand Kit presentation board"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Brand Kits</div>
+                  <h3>Full Brand Kit</h3>
+                  <p>
+                    A complete starter branding package designed to establish a
+                    consistent, recognizable, and professional visual identity
+                    for your business.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Logo</span><span>Palette</span><span>Typography</span
+                    ><span>Guidelines</span><span>Social assets</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A complete starter branding package designed to establish a
+                  consistent, recognizable, and professional visual identity for
+                  your business.
+                </p>
+                <h4>What’s included</h4>
+                <dl>
+                  <dt>Logo Design</dt>
+                  <dd>
+                    One primary logo and 1–2 alternative versions for versatile
+                    use.
+                  </dd>
+                  <dt>Colour Palette</dt>
+                  <dd>
+                    A curated selection of brand colours with HEX codes for
+                    consistent application.
+                  </dd>
+                  <dt>Typography</dt>
+                  <dd>Two complementary fonts for headings and body text.</dd>
+                  <dt>Basic Brand Guidelines</dt>
+                  <dd>
+                    A concise guide outlining logo usage, colour application,
+                    and typography.
+                  </dd>
+                  <dt>Social Media Assets</dt>
+                  <dd>
+                    Two branded graphics or customizable templates to maintain a
+                    cohesive online presence.
+                  </dd>
+                  <dt>File Delivery</dt>
+                  <dd>
+                    High-quality logo exports in PNG and other agreed formats
+                    suitable for digital and print use.
+                  </dd>
+                </dl>
+                <p class="ideal">
+                  <strong>Ideal for</strong>Startups, entrepreneurs, content
+                  creators, and small businesses looking to build a cohesive,
+                  recognizable brand identity with essential branding assets,
+                  without investing in a full-scale branding package.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Flashcards">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="View NCLEX Pediatric Nursing Flashcards | Medical Study Aid Design"
+                data-label="Flashcards"
+                data-title="NCLEX Pediatric Nursing Flashcards"
+                data-pages='["./images/Portfolio/Flashcards/NCLEX Pediatric Flashcards/65.jpg","./images/Portfolio/Flashcards/NCLEX Pediatric Flashcards/47.jpg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/65.jpg"
+                    alt="NCLEX Pediatric Nursing Flashcards presentation board"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Flashcards</div>
+                  <h3>NCLEX Pediatric Nursing Flashcards</h3>
+                  <p>
+                    Comprehensive flashcards designed to help nursing students
+                    prepare for the NCLEX exam with targeted content and visual
+                    aids.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aids</span><span>Medical Education</span
+                    ><span>Flashcards</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A collection of illustrated pediatric nursing flashcards
+                  designed to make complex medical concepts easier to review and
+                  remember. Featuring colorful layouts, cute clinical
+                  illustrations, concise explanations, and clearly organized key
+                  facts, each card combines visual learning with exam-focused
+                  content to support quick revision and knowledge retention for
+                  NCLEX candidates.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Flashcards">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Branded Dementia Care Flashcards | TANO Health Solutions | Medical Study Aid Design"
+                data-label="Flashcards"
+                data-title="Branded Dementia Care Flashcards"
+                data-pages='["./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_1.jpg","./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_2.jpg","./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_3.jpg","./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_4.jpg","./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_6.jpg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Flashcards/TANO Dementia Flashcards/TANO Dementia Flashcards_1.jpg"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Flashcards</div>
+                  <h3>Branded Dementia Care Flashcards</h3>
+                  <p>
+                    A custom flashcard project developed for TANO Health
+                    Solutions, combining thoughtful question design with
+                    consistent brand integration.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aids</span><span>Medical Education</span
+                    ><span>Flashcards</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A custom flashcard project developed for TANO Health
+                  Solutions, combining thoughtful question design with
+                  consistent brand integration. The cards feature branded
+                  layouts, coordinated colours, distinctive typography, and
+                  clear visual hierarchy to create a cohesive, professional
+                  resource designed to encourage conversation, stimulate memory,
+                  and support meaningful engagement with dementia patients.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Flashcards">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="OB/GYN Nursing Study Aids | Illustrated Educational Design"
+                data-label="Flashcards"
+                data-title="OB/GYN Nursing Study Aids"
+                data-pages='["./images/Portfolio/Flashcards/OBGYN Guide sample.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Flashcards/OBGYN Guide sample.png"
+                    alt="OB/GYN Nursing Study Aids presentation board"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Flashcards</div>
+                  <h3>OB/GYN Nursing Study Aids</h3>
+                  <p>
+                    A collection of visually engaging OB/GYN nursing study aids
+                    that transform key maternal and reproductive health concepts
+                    into memorable learning resources.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aids</span><span>Medical Education</span
+                    ><span>Flashcards</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A collection of visually engaging OB/GYN nursing study aids
+                  that transform key maternal and reproductive health concepts
+                  into memorable learning resources. Featuring illustrated
+                  clinical scenarios, color-coded sections, pregnancy mnemonics,
+                  and simplified visual explanations, the designs make essential
+                  nursing concepts easier to understand, revise, and retain for
+                  exam preparation.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Flashcards">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Illustrated Medical Flashcard Set | Fun & Engaging Educational Design (TANO Flashcards)"
+                data-label="Flashcards"
+                data-title="Fun & Engaging Educational Design (TANO Flashcards)"
+                data-pages='["./images/Portfolio/Flashcards/TANO Flashcards.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Flashcards/TANO Flashcards.png"
+                    alt="Illustrated Medical Flashcard Set"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Flashcards</div>
+                  <h3>Illustrated Medical Flashcard Set (TANO Flashcards)</h3>
+                  <p>
+                    A collection of visually engaging illustrated medical
+                    flashcards that transform key anatomical and physiological
+                    concepts into memorable learning resources.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aids</span><span>Medical Education</span
+                    ><span>Flashcards</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A visually engaging collection of medical study cards designed
+                  to make learning more interactive, memorable, and enjoyable.
+                  Combining playful medical illustrations, vibrant colours,
+                  simplified explanations, and consistent layouts, the set
+                  transforms complex health concepts into approachable visual
+                  learning resources. Branded design elements and creative
+                  visual storytelling help maintain consistency across the
+                  collection while making essential medical information easier
+                  to understand and retain.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Logo design">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Custom Logo Design"
+                data-label="Logo design"
+                data-title="Logos thoughtfully designed to reflect brand identity"
+                data-pages='["./images/Portfolio/Logos/1.png","./images/Portfolio/Logos/2.png","./images/Portfolio/Logos/3.png","./images/Portfolio/Logos/4.png","./images/Portfolio/Logos/5.png","./images/Portfolio/Logos/6.png","./images/Portfolio/Logos/7.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Logos/1.png"
+                    alt="Custom Logo Design"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Logo design</div>
+                  <h3>Custom Logo Design</h3>
+                  <p>
+                    Thoughtfully designed logos that reflect brand identity and
+                    values.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Branding</span><span>Logo Design</span
+                    ><span>Visual Identity</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  Logos thoughtfully designed to reflect your unique brand
+                  identity and voice. Choose from minimalist, modern, playful,
+                  or vibrant styles, with customizable colours and fonts
+                  tailored to your brand’s personality.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Question Banks">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Dosage Calculations Workbook | Practice Questions & Answer Key "
+                data-label="Question Banks"
+                data-title="Dosage Calculations Workbook | Practice Questions & Answer Key  "
+                data-pages='["./images/Portfolio/Practice Exams_Question banks/Copy of Dosage Calculations by Confident RN/14.png","./images/Portfolio/Practice Exams_Question banks/Copy of Dosage Calculations by Confident RN/16.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Practice Exams_Question banks/Copy of Dosage Calculations by Confident RN/14.png"
+                    alt="Question Bank"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Question Banks</div>
+                  <h3>
+                    Dosage Calculations Workbook | Practice Questions & Answer
+                    Key
+                  </h3>
+                  <p>
+                    A professionally designed dosage calculations workbook
+                    featuring structured practice questions and a corresponding
+                    answer key to help nursing students build confidence in
+                    medication mathematics.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Question Bank</span
+                    ><span>Answer key</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A professionally designed dosage calculations workbook
+                  featuring structured practice questions and a corresponding
+                  answer key to help nursing students build confidence in
+                  medication mathematics. The clean, consistent layout separates
+                  questions from solutions, making it easy for learners to work
+                  through problems, check their calculations, and review correct
+                  answers. With clear typography, organized response fields, and
+                  a polished educational format, the workbook turns essential
+                  dosage calculation practice into a more approachable and
+                  manageable learning experience. Need a workbook that makes
+                  complex subjects easier to learn? I design polished
+                  educational resources, practice workbooks, and assessment
+                  materials that combine thoughtful content organization with
+                  clear, learner-friendly design—tailored to your course,
+                  audience, and brand.
+                </p>
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Question Banks">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="NP Board Exam Question Bank | Clinical Assessment & Educational Design  "
+                data-label="Question Banks"
+                data-title="NP Board Exam Question Bank | Clinical Assessment & Educational Design "
+                data-pages='["./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/136.png","./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/137.png","./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/138.png","./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/139.png","./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/140.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/136.png"
+                    alt="Question Bank"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Question Banks</div>
+                  <h3>
+                    NP Board Exam Question Bank | Clinical Assessment &
+                    Educational Design
+                  </h3>
+                  <p>
+                    A visually polished nurse practitioner board exam question
+                    bank designed to bridge the gap between clinical knowledge
+                    and exam-ready decision-making.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Question Bank</span
+                    ><span>Answer key</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A visually polished nurse practitioner board exam question
+                  bank designed to bridge the gap between clinical knowledge and
+                  exam-ready decision-making. Featuring realistic patient
+                  scenarios, medical imagery, clearly structured multiple-choice
+                  questions, and consistent page layouts, the design mirrors the
+                  clinical reasoning demands of board-style assessments. The
+                  combination of clean typography, organized answer options, and
+                  an inviting visual hierarchy makes complex clinical questions
+                  easier to navigate while maintaining a professional,
+                  exam-focused presentation. Looking to develop a question bank
+                  for your course or certification program? I create
+                  professionally designed assessment resources that combine
+                  scenario-based learning, clear content organization, and
+                  engaging visuals to deliver a polished learning experience
+                  tailored to your subject and audience.
+                </p>
+
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Study Guides">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Modern NP Study Guide : ANCC & AANP Board Prep Guide | Educational Content Creation & Design "
+                data-label="Study Guides"
+                data-title="Modern NP Study Guide : ANCC & AANP Board Prep Guide | Educational Content Creation & Design "
+                data-pages='["./images/Portfolio/Practice Exams_Question banks/Modern NP Question bank/136.png",
+                "./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP board prep.png",
+                "./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP boards.png",
+                "./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP prep.png",
+                "./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP Idara ebusiness Hub.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP board prep.png"
+                    alt="Study Guide"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Study Guides</div>
+                  <h3>
+                    Modern NP Study Guide : ANCC & AANP Board Prep Guide |
+                    Educational Content Creation & Educational Design
+                  </h3>
+                  <p>
+                    A visually engaging ANCC and AANP board prep guide featuring
+                    thoughtfully structured content
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Study Guide</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A visually engaging ANCC and AANP board prep guide featuring
+                  thoughtfully structured content, clean layouts, color-coded
+                  sections, comparison tables, and easy-to-navigate learning
+                  materials. Designed to simplify complex medical concepts while
+                  balancing clinical accuracy, readability, and visual appeal
+                </p>
+
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Study Guides">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="NCLEX Study Guide (TANO): NCLEX Study Guide - From High School to Nurse"
+                data-label="Study Guides"
+                data-title="NCLEX Study Guide (TANO): NCLEX Study Guide - From High School to Nurse"
+                data-pages='["./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/1.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/2.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/3.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/4.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/5.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/6.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/7.png",
+                             "./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/8.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/1.png"
+                    alt="NCLEX Study Guide"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Study Guides</div>
+                  <h3>
+                    NCLEX Study Guide (TANO): NCLEX Study Guide - From High
+                    School to Nurse
+                  </h3>
+                  <p>
+                    A visually engaging NCLEX study guide featuring thoughtfully
+                    structured content
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Study Guide</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A visually engaging ANCC and AANP board prep guide featuring
+                  thoughtfully structured content, clean layouts, color-coded
+                  sections, comparison tables, and easy-to-navigate learning
+                  materials. Designed to simplify complex medical concepts while
+                  balancing clinical accuracy, readability, and visual appeal
+                </p>
+
+                <a href="index.html#contact" class="btn btn-gold"
+                  >Start a similar project ✦</a
+                >
+              </template>
+            </article>
+
+            <article class="portfolio-item" data-category="Study Guides">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Study Guide Design & Educational Content Samples "
+                data-label="Study Guides"
+                data-title="Study Guide Design & Educational Content Samples "
+                data-pages='["./images/Portfolio/Study Guides/OBGYN Study Guide/1.jpeg",
+                             "./images/Portfolio/Study Guides/OBGYN Study Guide/2.jpeg",
+                             "./images/Portfolio/Study Guides/OBGYN Study Guide/3.jpeg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Study Guides/OBGYN Study Guide/1.jpeg"
+                    alt="OBGYN Study Guide"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Study Guides</div>
+                  <h3>
+                    OBGYN Study Guide: OB/GYN Nursing Study Guide | Maternal &
+                    Women’s Health
+                  </h3>
+                  <p>
+                    A professionally structured OB/GYN nursing study guide
+                    covering maternal health, pregnancy, labor and delivery,
+                    postpartum care, and women’s reproductive health.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Study Guide</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A professionally structured OB/GYN nursing study guide
+                  covering maternal health, pregnancy, labor and delivery,
+                  postpartum care, and women’s reproductive health. Features
+                  clear explanations, organized clinical content, visual
+                  learning aids, and easy-to-navigate reference sections
+                  designed to simplify complex obstetric and gynecological
+                  concepts for nursing students and exam preparation.
+
+                  <a href="index.html#contact" class="btn btn-gold"
+                    >Start a similar project ✦</a
+                  >
+                </p></template
+              >
+            </article>
+
+            <article class="portfolio-item" data-category="Study Guides">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Study Guide Design & Educational Content Samples "
+                data-label="Study Guides"
+                data-title="Study Guide Design & Educational Content Samples "
+                data-pages='["./images/Portfolio/Study Guides/Other/1.jpeg",
+                             "./images/Portfolio/Study Guides/Other/2.jpeg",
+                             "./images/Portfolio/Study Guides/Other/3.jpeg",
+                             "./images/Portfolio/Study Guides/Other/4.jpeg",
+                             "./images/Portfolio/Study Guides/Other/5.jpeg"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Study Guides/Other/1.jpeg"
+                    alt="Study Guide Design & Educational Content Samples"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Study Guides</div>
+                  <h3>Study Guide Design & Educational Content Samples</h3>
+                  <p>
+                    A curated collection of educational design samples from
+                    diverse projects.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Study Guide</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A curated collection of educational design samples from
+                  diverse projects, showcasing a range of study guide layouts,
+                  medical illustrations, infographics, and learning resources.
+                  Highlights versatile design approaches, visual storytelling,
+                  and the ability to transform complex information into clear,
+                  engaging, and professionally presented educational content.
+
+                  <a href="index.html#contact" class="btn btn-gold"
+                    >Start a similar project ✦</a
+                  >
+                </p></template
+              >
+            </article>
+
+            <article class="portfolio-item" data-category="Workbooks">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Personal Development Workbook | Workbook Design & Educational Content Creation "
+                data-label="Workbooks"
+                data-title="Personal Development Workbook | Workbook Design & Educational Content Creation "
+                data-pages='["./images/Portfolio/Workbooks/Meditation Workbook/9.png",
+                             "./images/Portfolio/Workbooks/Meditation Workbook/10.png",
+                             "./images/Portfolio/Workbooks/Meditation Workbook/12.png",
+                             "./images/Portfolio/Workbooks/Meditation Workbook/13.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Workbooks/Meditation Workbook/9.png"
+                    alt="Personal Development Workbook | Workbook Design & Educational Content Creation "
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Workbooks</div>
+                  <h3>
+                    Personal Development Workbook | Workbook Design &
+                    Educational Content Creation
+                  </h3>
+                  <p>
+                    A thoughtfully designed personal development workbook
+                    featuring guided exercises on limiting beliefs, mindset
+                    reframing, brain-dump journaling, and goal setting.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Workbooks</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A thoughtfully designed personal development workbook
+                  featuring guided exercises on limiting beliefs, mindset
+                  reframing, brain-dump journaling, and goal setting. The design
+                  combines soft neutral colours, elegant typography, lifestyle
+                  imagery, and structured writing spaces to create a calm,
+                  inviting experience that encourages reflection and practical
+                  application. Each page balances visual appeal with
+                  functionality, transforming written content into an engaging,
+                  easy-to-follow workbook that supports meaningful learning and
+                  personal growth. <br><br> Looking to turn your expertise into a
+                  polished workbook, guided journal, or interactive learning
+                  resource? I create custom educational materials that combine
+                  purposeful content structure with professional,
+                  audience-focused design.
+
+                  <a href="index.html#contact" class="btn btn-gold"
+                    >Start a similar project ✦</a
+                  >
+                </p></template
+              >
+            </article>
+
+            <article class="portfolio-item" data-category="Workbooks">
+              <button
+                class="portfolio-toggle portfolio-pdf-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Course Companion Workbook | Study Planning & Educational Resource Design"
+                data-label="Workbooks"
+                data-title="Course Companion Workbook | Study Planning & Educational Resource Design"
+                data-pages='["./images/Portfolio/Workbooks/Study Plan Workbook/9.png",
+                             "./images/Portfolio/Workbooks/Study Plan Workbook/10.png",
+                             "./images/Portfolio/Workbooks/Study Plan Workbook/11.png"]'
+              >
+                <div class="portfolio-preview">
+                  <img
+                    src="./images/Portfolio/Workbooks/Study Plan Workbook/9.png"
+                    alt="Course Companion Workbook | Study Planning & Educational Resource Design"
+                    width="800"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="portfolio-view">View project</span>
+                </div>
+                <div class="portfolio-info">
+                  <div class="label-tag">Workbooks</div>
+                  <h3>
+                    Course Companion Workbook | Study Planning & Educational
+                    Resource Design
+                  </h3>
+                  <p>
+                    A custom-designed course companion workbook created to help
+                    students organize course content, break complex subjects
+                    into manageable study topics, and build structured study
+                    schedules.
+                  </p>
+                  <div class="portfolio-tags">
+                    <span>Study Aid</span><span>Workbooks</span>
+                  </div>
+                </div>
+              </button>
+              <template class="project-details">
+                <p class="summary">
+                  A custom-designed course companion workbook created to help
+                  students organize course content, break complex subjects into
+                  manageable study topics, and build structured study schedules.
+                  Combining subject-specific review pages, daily planners, task
+                  lists, and goal-setting sections, the workbook turns course
+                  material into a practical, actionable study plan. With a clean
+                  layout, playful illustrations, and a coordinated visual style,
+                  it makes independent learning more organized, engaging, and
+                  less overwhelming.<br><br> Need a workbook that does more than look
+                  good? I design functional, visually appealing learning
+                  resources that complement your courses, support student
+                  engagement, and help learners turn information into action.
+
+                  <a href="index.html#contact" class="btn btn-gold"
+                    >Start a similar project ✦</a
+                  >
+                </p></template
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="portfolio-cta" aria-label="Start a project">
+        <div class="container">
+          <div class="portfolio-cta-card">
+            <div class="label-tag">Let’s work together</div>
+            <h2>Have a project in mind?</h2>
+            <p>
+              Tell me about your brand or product and I’ll help you shape
+              something polished, intentional, and ready to launch.
+            </p>
+            <a href="index.html#contact" class="btn btn-gold">Work With Me ✦</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="portfolio-pdf-modal" id="portfolioPdfModal" aria-hidden="true">
+      <div class="portfolio-pdf-modal-backdrop" data-close-pdf-modal></div>
+      <div
+        class="portfolio-pdf-modal-window"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portfolioPdfTitle"
+      >
+        <button
+          class="portfolio-pdf-close"
+          type="button"
+          aria-label="Close project preview"
+        >
+          ×
+        </button>
+
+        <div class="portfolio-pdf-viewer">
+          <button
+            class="portfolio-pdf-nav prev"
+            type="button"
+            aria-label="Previous page"
+          >
+            ←
+          </button>
+          <div class="portfolio-pdf-scroll">
+            <img
+              class="portfolio-pdf-page"
+              id="portfolioPdfPage"
+              src=""
+              alt="Project preview"
+            />
+          </div>
+          <button
+            class="portfolio-pdf-nav next"
+            type="button"
+            aria-label="Next page"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="portfolio-pdf-details">
+          <div class="label-tag" id="portfolioPdfLabel">Study Guide</div>
+          <h3 id="portfolioPdfTitle">Nursing Study Guide</h3>
+          <div class="project-body" id="portfolioPdfDescription"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container footer-inner">
+        <p>© <span id="footerYear">2026</span> Idara’s E-Business Hub</p>
+        <p>Crafted with intention for learners, founders, and brands.</p>
+      </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>

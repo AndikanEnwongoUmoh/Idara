@@ -1201,6 +1201,16 @@
           filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.15));
         }
 
+        .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        a.portfolio-card { display: block; color: inherit; text-decoration: none; }
+        .port-thumb--img { height: 320px; }
+        .port-thumb--img::after { display: none; }
+        .port-thumb--img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+        .portfolio-card--cta { display: flex !important; align-items: center; justify-content: center; text-align: center; min-height: 320px; background: radial-gradient(circle at top left, rgba(242, 212, 224, 0.7), transparent 45%), radial-gradient(circle at bottom right, rgba(214, 232, 240, 0.8), transparent 45%), var(--c-white); }
+        .port-cta-inner { padding: var(--space-lg, 2rem) var(--space-md); position: relative; }
+        .port-cta-inner h4 { font-family: var(--font-serif); color: var(--c-primary); font-size: 1.5rem; margin: 0.3rem 0 0.5rem; }
+        .port-cta-inner p { font-size: 0.88rem; margin-bottom: 1.2rem; }
+        @media (max-width: 900px) { .portfolio-grid { grid-template-columns: minmax(0, 1fr); } .port-thumb--img { height: 280px; } }
         .port-info {
           padding: var(--space-md);
         }
@@ -1708,7 +1718,7 @@
         .contact-detail {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
+          gap: 0.60rem;
           padding: var(--space-sm) 0;
           border-bottom: 1px solid rgba(212, 175, 114, 0.1);
           color: rgba(232, 239, 245, 0.8);
@@ -2138,7 +2148,251 @@
       .feat-cross::before {
         content: "✗ ";
       }
+
+      /* =============================================
+       CHECKOUT MODAL
+    ============================================= */
+      .checkout-modal {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+
+      .checkout-modal.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .checkout-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(42, 31, 58, 0.72);
+        backdrop-filter: blur(6px);
+      }
+
+      .checkout-panel {
+        position: relative;
+        width: min(920px, calc(100vw - 1.5rem));
+        max-height: min(82vh, 820px);
+        overflow: auto;
+        background: linear-gradient(180deg, rgba(250, 246, 241, 0.98), rgba(255, 255, 255, 0.98));
+        border: 1px solid rgba(212, 175, 114, 0.28);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-deep);
+        padding: clamp(1.25rem, 2vw, 2rem);
+      }
+
+      .checkout-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: rgba(58, 47, 74, 0.08);
+        color: var(--c-primary);
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      .checkout-close:hover {
+        background: rgba(212, 175, 114, 0.18);
+      }
+
+      .checkout-header {
+        margin-bottom: 1.5rem;
+        padding-right: 3rem;
+      }
+
+      .checkout-header h3 {
+        color: var(--c-primary);
+        margin: 0.45rem 0 0.35rem;
+      }
+
+      .checkout-header p {
+        margin: 0;
+      }
+
+      .checkout-layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.4fr);
+        gap: 1.5rem;
+      }
+
+      .checkout-summary,
+      .checkout-form {
+        background: rgba(232, 239, 245, 0.55);
+        border: 1px solid rgba(58, 47, 74, 0.07);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+      }
+
+      .summary-label {
+        margin: 0 0 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--c-text-muted);
+      }
+
+      .summary-plan {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(58, 47, 74, 0.08);
+      }
+
+      .summary-plan strong {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: var(--c-primary);
+      }
+
+      .summary-list {
+        list-style: none;
+        display: grid;
+        gap: 0.7rem;
+        color: var(--c-text-muted);
+      }
+
+      .summary-list li {
+        position: relative;
+        padding-left: 1.4rem;
+      }
+
+      .summary-list li::before {
+        content: "✦";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--c-gold);
+      }
+
+      .checkout-form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .checkout-field {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .checkout-field label {
+        font-size: 0.77rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--c-text-muted);
+        font-weight: 700;
+      }
+
+      .checkout-field input,
+      .checkout-field select,
+      .checkout-field textarea {
+        width: 100%;
+        border: 1px solid rgba(58, 47, 74, 0.12);
+        border-radius: var(--radius-md);
+        background: var(--c-white);
+        padding: 0.8rem 0.9rem;
+        color: var(--c-text);
+      }
+
+      .checkout-field textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .checkout-delivery-toggle {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.15rem;
+      }
+
+      .delivery-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.75rem 0.8rem;
+        border: 1px solid rgba(58, 47, 74, 0.12);
+        border-radius: var(--radius-md);
+        background: var(--c-white);
+        color: var(--c-text-muted);
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .delivery-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .delivery-option:has(input:checked) {
+        background: var(--c-primary);
+        color: var(--c-gold);
+        border-color: var(--c-gold);
+        box-shadow: 0 0 0 1px rgba(212, 175, 114, 0.3);
+      }
+
+      .checkout-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(58, 47, 74, 0.08);
+        font-size: 0.95rem;
+        color: var(--c-text-muted);
+      }
+
+      .checkout-total strong {
+        color: var(--c-primary);
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+      }
+
+      .checkout-submit {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .checkout-form-status {
+        min-height: 1.4em;
+        font-size: 0.88rem;
+        color: var(--c-text-muted);
+      }
+
+      .checkout-form-status.success {
+        color: #127c56;
+        font-weight: 600;
+      }
+
+      .checkout-form-status.error {
+        color: #9c2d2d;
+        font-weight: 600;
+      }
+
+      @media (max-width: 720px) {
+        .checkout-layout {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
   </head>
 
   <body>
@@ -2161,7 +2415,7 @@
           <div class="nav-links" role="list">
             <a href="#about" role="listitem">About</a>
             <a href="#services" role="listitem">Services</a>
-            <a href="#portfolio" role="listitem">Portfolio</a>
+            <a href="./portfolio.html" role="listitem">Portfolio</a>
             <a href="#pricing" role="listitem">Pricing</a>
             <a href="#contact" role="listitem">Contact</a>
           </div>
@@ -2611,152 +2865,35 @@
           </div>
 
           <div class="portfolio-grid">
-            <!--  Portfolio items — replace with real project names and images -->
-            <article class="portfolio-card anim-hidden stagger-1">
-              <div
-                class="port-thumb"
-                style="background: linear-gradient(135deg, #f2d4e0, #d6e8f0)"
-              >
-                <span class="port-thumb-icon">🩺</span>
+            <a href="./portfolio.html" class="portfolio-card anim-hidden stagger-1" aria-label="View Study guides">
+              <div class="port-thumb port-thumb--img">
+                <img src="./images/Portfolio/Study Guides/Modern NP study guide/ANCC + AANP board prep.png" alt="Study Guide" width="800" height="1000" loading="lazy" />
               </div>
               <div class="port-info">
-                <div class="label-tag">Study Guide</div>
-                <h4>Nursing Study Guide</h4>
-                <p>
-                  Comprehensive clinical reference with technical illustrations
-                </p>
+                <div class="label-tag">Study guides</div>
+                <h4>Modern NP Study Guide </h4>
+                <p>A visually engaging ANCC and AANP board prep guide featuring thoughtfully structured content, clean layouts, color-coded sections, comparison tables, and easy-to-navigate learning materials.</p>
               </div>
-            </article>
+            </a>
+            <a href="./portfolio.html" class="portfolio-card anim-hidden stagger-2" aria-label="View Study guides">
+              <div class="port-thumb port-thumb--img">
+                <img src="./images/Portfolio/Study Guides/NCLEX Study Guide (TANO)/1.png" alt="NCLEX Study Guide" width="800" height="1000" loading="lazy" />
+              </div>
+              <div class="port-info">
+                <div class="label-tag">Study guides</div>
+                <h4>NCLEX Study Guide</h4>
+                <p>A comprehensive study guide for the NCLEX exam, designed to help candidates prepare effectively with clear explanations and practice questions.</p>
+              </div>
+            </a>
 
-            <article class="portfolio-card anim-hidden stagger-2">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(212, 175, 114, 0.25),
-                    rgba(242, 212, 224, 0.4)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">✨</span>
+            <a href="./portfolio.html" class="portfolio-card portfolio-card--cta anim-hidden stagger-3" aria-label="Explore the full portfolio">
+              <div class="port-cta-inner">
+                <div class="label-tag">More work</div>
+                <h4>Explore the full portfolio</h4>
+                <p>See every project in detail, including what’s included in each package.</p>
+                <span class="btn btn-gold">View Portfolio ✦</span>
               </div>
-              <div class="port-info">
-                <div class="label-tag">Branding</div>
-                <h4>Brand Kit</h4>
-                <p>
-                  Full identity system including logo, palette, and style guide
-                </p>
-              </div>
-            </article>
-
-            <article class="portfolio-card anim-hidden stagger-3">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    #d6e8f0,
-                    rgba(212, 175, 114, 0.2)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">🌸</span>
-              </div>
-              <div class="port-info">
-                <div class="label-tag">Children's Book</div>
-                <h4>Children's Book</h4>
-                <p>Illustrated storybook with character design and layout</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card anim-hidden stagger-4">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(242, 212, 224, 0.5),
-                    rgba(214, 232, 240, 0.4)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">📖</span>
-              </div>
-              <div class="port-info">
-                <div class="label-tag">Workbook</div>
-                <h4>Student Workbook</h4>
-                <p>
-                  Interactive learning workbook with exercises and assessments
-                </p>
-              </div>
-            </article>
-
-            <article class="portfolio-card anim-hidden stagger-5">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(212, 175, 114, 0.15),
-                    rgba(242, 212, 224, 0.35)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">🙏</span>
-              </div>
-              <div class="port-info">
-                <div class="label-tag">Devotional</div>
-                <h4>Devotional Guide</h4>
-                <p>
-                  Reflective devotional with elegant layouts and scripture
-                  design
-                </p>
-              </div>
-            </article>
-
-            <article class="portfolio-card anim-hidden stagger-6">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(214, 232, 240, 0.5),
-                    rgba(212, 175, 114, 0.25)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">🗓️</span>
-              </div>
-              <div class="port-info">
-                <div class="label-tag">Planner</div>
-                <h4>Business Planner</h4>
-                <p>Goal-setting and productivity planner for entrepreneurs</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card anim-hidden stagger-7">
-              <div
-                class="port-thumb"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(212, 175, 114, 0.15),
-                    rgba(242, 212, 224, 0.35)
-                  );
-                "
-              >
-                <span class="port-thumb-icon">📚</span>
-              </div>
-              <div class="port-info">
-                <div class="label-tag">Courses</div>
-                <h4>Course Creation</h4>
-                <p>
-                  End-to-end course design including content, visuals, and
-                  structure
-                </p>
-              </div>
-            </article>
+            </a>
           </div>
         </div>
       </section>
@@ -2902,28 +3039,37 @@
                 <tr>
                   <td></td>
                   <td>
-                    <a
-                      href="#contact"
+                    <button
+                      type="button"
                       class="btn btn-outline"
+                      data-checkout-plan="Basic"
+                      data-checkout-price="US$231"
                       style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                      >Get Started →</a
                     >
+                      Get Started →
+                    </button>
                   </td>
                   <td>
-                    <a
-                      href="#contact"
+                    <button
+                      type="button"
                       class="btn btn-gold"
+                      data-checkout-plan="Standard"
+                      data-checkout-price="US$2,550"
                       style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                      >Get Started →</a
                     >
+                      Get Started →
+                    </button>
                   </td>
                   <td>
-                    <a
-                      href="#contact"
+                    <button
+                      type="button"
                       class="btn btn-primary"
+                      data-checkout-plan="Premium"
+                      data-checkout-price="US$4,080"
                       style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                      >Get Started →</a
                     >
+                      Get Started →
+                    </button>
                   </td>
                 </tr>
               </tbody>
@@ -2995,7 +3141,14 @@
                 </fieldset>
               </div>
               <div class="pricing-cta">
-                <a href="#contact" class="btn btn-outline">Get Started →</a>
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  data-checkout-plan="Basic"
+                  data-checkout-price="US$231"
+                >
+                  Get Started →
+                </button>
               </div>
             </div>
 
@@ -3062,7 +3215,14 @@
                 </fieldset>
               </div>
               <div class="pricing-cta">
-                <a href="#contact" class="btn btn-gold">Get Started →</a>
+                <button
+                  type="button"
+                  class="btn btn-gold"
+                  data-checkout-plan="Standard"
+                  data-checkout-price="US$2,550"
+                >
+                  Get Started →
+                </button>
               </div>
             </div>
 
@@ -3128,7 +3288,14 @@
                 </fieldset>
               </div>
               <div class="pricing-cta">
-                <a href="#contact" class="btn btn-primary">Get Started →</a>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-checkout-plan="Premium"
+                  data-checkout-price="US$4,080"
+                >
+                  Get Started →
+                </button>
               </div>
             </div>
           </div>
@@ -3145,6 +3312,110 @@
           </p>
         </div>
       </section>
+
+      <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+        <div class="checkout-backdrop" data-close-checkout></div>
+        <div
+          class="checkout-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="checkoutTitle"
+        >
+          <button
+            type="button"
+            class="checkout-close"
+            aria-label="Close checkout"
+            data-close-checkout
+          >
+            ×
+          </button>
+
+          <div class="checkout-header">
+            <div class="label-tag">Secure Checkout</div>
+            <h3 id="checkoutTitle">Complete your order</h3>
+            <p>Tell Emy a little about your project and let’s get started.</p>
+          </div>
+
+          <div class="checkout-layout">
+            <aside class="checkout-summary" aria-label="Selected package summary">
+              <p class="summary-label">Selected package</p>
+              <div class="summary-plan">
+                <strong id="checkoutPlan">Standard</strong>
+                <span id="checkoutPrice">US$2,550</span>
+              </div>
+              <ul class="summary-list">
+                <li>Custom project consultation</li>
+                <li>Brand-aligned design direction</li>
+                <li>Professional drafting and editing</li>
+                <li>Delivery timeline tailored to your brief</li>
+              </ul>
+            </aside>
+
+            <form id="checkoutForm" class="checkout-form" novalidate>
+              <div class="checkout-field">
+                <label for="checkoutName">Full name</label>
+                <input id="checkoutName" name="name" type="text" required />
+              </div>
+
+              <div class="checkout-field">
+                <label for="checkoutEmail">Email address</label>
+                <input id="checkoutEmail" name="email" type="email" required />
+              </div>
+
+              <div class="checkout-field">
+                <label for="checkoutType">Project type</label>
+                <select id="checkoutType" name="projectType">
+                  <option>Workbook</option>
+                  <option>Study guide</option>
+                  <option>Devotional</option>
+                  <option>Planner</option>
+                  <option>Brand kit</option>
+                  <option>Custom project</option>
+                </select>
+              </div>
+
+              <div class="checkout-field">
+                <label>Delivery speed</label>
+                <div class="checkout-delivery-toggle" aria-label="Delivery speed selection">
+                  <label class="delivery-option">
+                    <input
+                      type="radio"
+                      name="checkoutDelivery"
+                      value="standard"
+                      checked
+                    />
+                    <span>Standard</span>
+                  </label>
+                  <label class="delivery-option">
+                    <input type="radio" name="checkoutDelivery" value="express" />
+                    <span>Express</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="checkout-field">
+                <label for="checkoutNotes">Project details</label>
+                <textarea
+                  id="checkoutNotes"
+                  name="notes"
+                  placeholder="Tell me about your goals, target audience, and timeline..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="checkout-total">
+                <span>Total</span>
+                <strong id="checkoutTotal">US$2,550</strong>
+              </div>
+
+              <button type="submit" class="btn btn-gold checkout-submit">
+                Place project request
+              </button>
+              <p id="checkoutFormStatus" class="checkout-form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
 
       <!-- ==========================================
      TESTIMONIALS SECTION
@@ -3284,30 +3555,8 @@
                 <span>Available worldwide — fully remote</span>
               </div>
               <div class="Fiverr">
-                <div class="contact-detail">
-                  <span class="contact-detail-icon" aria-hidden="true"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                      color="currentColor"
-                      fill="none"
-                    >
-                      <defs />
-                      <path
-                        fill="currentColor"
-                        d="M15,1.275 C15.22,1.304 15.5,1.38 15.736,1.616 C15.971,1.852 16.047,2.132 16.077,2.351 C16.102,2.539 16.102,2.76 16.102,2.966 L16.102,4.534 C16.102,4.74 16.102,4.961 16.077,5.149 C16.047,5.368 15.971,5.648 15.736,5.884 C15.5,6.12 15.22,6.196 15,6.225 C14.813,6.25 14.591,6.25 14.386,6.25 L14.386,6.25 L14.352,6.25 L12.797,6.25 C12.364,6.25 12.127,6.407 11.986,6.574 C11.826,6.764 11.75,7.019 11.75,7.229 L11.75,7.75 L18.045,7.75 C18.478,7.75 18.874,7.75 19.197,7.793 C19.553,7.841 19.928,7.954 20.237,8.263 C20.546,8.572 20.659,8.947 20.707,9.303 C20.75,9.626 20.75,10.023 20.75,10.455 L20.75,21.035 C20.75,21.24 20.75,21.461 20.725,21.649 C20.695,21.868 20.62,22.148 20.384,22.384 C20.148,22.62 19.868,22.695 19.649,22.725 C19.461,22.75 19.24,22.75 19.035,22.75 L16.496,22.75 C16.291,22.75 16.069,22.75 15.882,22.725 C15.663,22.695 15.382,22.62 15.147,22.384 C14.911,22.148 14.835,21.868 14.806,21.649 C14.78,21.461 14.781,21.24 14.781,21.035 L14.781,12.75 L11.75,12.75 L11.75,21.035 C11.75,21.24 11.75,21.461 11.725,21.649 C11.696,21.868 11.62,22.148 11.384,22.384 C11.148,22.62 10.868,22.695 10.649,22.725 C10.461,22.75 10.24,22.75 10.035,22.75 L7.966,22.75 C7.76,22.75 7.539,22.75 7.351,22.725 C7.132,22.695 6.852,22.62 6.616,22.384 C6.38,22.148 6.305,21.868 6.275,21.649 C6.25,21.461 6.25,21.24 6.25,21.035 L6.25,21.035 L6.25,21 L6.25,12.75 L4.966,12.75 C4.76,12.75 4.539,12.75 4.351,12.725 C4.132,12.696 3.852,12.62 3.616,12.384 C3.38,12.148 3.305,11.868 3.275,11.649 C3.25,11.461 3.25,11.24 3.25,11.035 L3.25,11.035 L3.25,11 L3.25,9.5 L3.25,9.466 L3.25,9.465 C3.25,9.26 3.25,9.039 3.275,8.851 C3.305,8.632 3.38,8.352 3.616,8.116 C3.852,7.88 4.132,7.805 4.351,7.775 C4.539,7.75 4.76,7.75 4.965,7.75 L4.966,7.75 L5,7.75 L5.931,7.75 C6.083,3.881 8.555,1.25 11.617,1.25 L14.352,1.25 L14.386,1.25 L14.386,1.25 C14.591,1.25 14.813,1.25 15,1.275 Z M14.601,2.751 C14.531,2.75 14.451,2.75 14.352,2.75 L11.617,2.75 C9.438,2.75 7.283,4.779 7.43,8.47 C7.438,8.674 7.363,8.873 7.221,9.02 C7.08,9.167 6.885,9.25 6.681,9.25 L5,9.25 C4.901,9.25 4.821,9.25 4.751,9.251 C4.75,9.321 4.75,9.401 4.75,9.5 L4.75,11 C4.75,11.099 4.75,11.179 4.751,11.249 C4.821,11.25 4.901,11.25 5,11.25 L7,11.25 C7.414,11.25 7.75,11.586 7.75,12 L7.75,21 C7.75,21.099 7.75,21.179 7.751,21.249 C7.821,21.25 7.901,21.25 8,21.25 L10,21.25 C10.099,21.25 10.179,21.25 10.249,21.249 C10.25,21.179 10.25,21.099 10.25,21 L10.25,12 C10.25,11.586 10.586,11.25 11,11.25 L15.531,11.25 C15.945,11.25 16.281,11.586 16.281,12 L16.281,21 C16.281,21.099 16.281,21.179 16.282,21.249 C16.351,21.25 16.431,21.25 16.531,21.25 L19,21.25 C19.099,21.25 19.179,21.25 19.249,21.249 C19.25,21.179 19.25,21.099 19.25,21 L19.25,10.5 C19.25,10.007 19.248,9.713 19.22,9.503 C19.207,9.406 19.192,9.358 19.183,9.336 C19.182,9.334 19.181,9.332 19.18,9.33 C19.179,9.328 19.179,9.327 19.178,9.326 L19.177,9.323 L19.177,9.323 L19.174,9.322 C19.172,9.321 19.169,9.319 19.164,9.317 C19.142,9.308 19.094,9.293 18.997,9.28 C18.787,9.252 18.493,9.25 18,9.25 L11,9.25 C10.586,9.25 10.25,8.914 10.25,8.5 L10.25,7.229 C10.25,6.71 10.424,6.101 10.838,5.608 C11.272,5.093 11.933,4.75 12.797,4.75 L14.352,4.75 C14.451,4.75 14.531,4.75 14.601,4.749 C14.602,4.679 14.602,4.599 14.602,4.5 L14.602,3 C14.602,2.901 14.602,2.821 14.601,2.751 Z"
-                      /></svg
-                  ></span>
-                  <span
-                    ><a
-                      href="https://www.fiverr.com/s/AyaBY6q?utm_source=CopyLink_Mobile"
-                      target="_blank"
-                      >Contact me on Fiverr</a
-                    ></span
-                  >
-                </div>
+                <div class="contact-detail"></div>
+                
               </div>
               <div class="Upwork">
                 <div class="contact-detail">
@@ -3345,8 +3594,8 @@
 
             <!-- Contact Form -->
             <form
-              action="https://formspree.io/f/mqeyljrj"
-              method="post"
+              action="https://formspree.io/f/xjykjebd"
+              method="POST"
               class="contact-form anim-hidden stagger-2"
               id="contactForm"
               aria-label="Contact form"
@@ -3669,6 +3918,177 @@
           }, 10000);
         }
       });
+
+      /* ---- Checkout modal ---- */
+      const checkoutModal = document.getElementById("checkoutModal");
+      const checkoutPlan = document.getElementById("checkoutPlan");
+      const checkoutPrice = document.getElementById("checkoutPrice");
+      const checkoutTotal = document.getElementById("checkoutTotal");
+      const checkoutForm = document.getElementById("checkoutForm");
+      const checkoutStatus = document.getElementById("checkoutFormStatus");
+      const closeCheckoutTriggers = document.querySelectorAll("[data-close-checkout]");
+
+      const packagePricing = {
+        Basic: { base: 231, express: 120 },
+        Standard: { base: 2550, express: 200 },
+        Premium: { base: 4080, express: 500 },
+      };
+
+      let selectedPlan = "Standard";
+      let selectedDelivery = "standard";
+
+      function formatCurrency(amount) {
+        return `US$${Number(amount).toLocaleString("en-US")}`;
+      }
+
+      function updateCheckoutTotals() {
+        const planConfig = packagePricing[selectedPlan] || { base: 0, express: 0 };
+        const basePrice = planConfig.base;
+        const deliveryFee = selectedDelivery === "express" ? planConfig.express : 0;
+        const total = basePrice + deliveryFee;
+
+        checkoutPlan.textContent = selectedPlan;
+        checkoutPrice.textContent = formatCurrency(total);
+        checkoutTotal.textContent = formatCurrency(total);
+      }
+
+      function openCheckout(plan, price) {
+        selectedPlan = plan;
+        selectedDelivery = "standard";
+
+        const standardRadio = document.querySelector(
+          'input[name="checkoutDelivery"][value="standard"]',
+        );
+        const expressRadio = document.querySelector(
+          'input[name="checkoutDelivery"][value="express"]',
+        );
+
+        if (standardRadio) standardRadio.checked = true;
+        if (expressRadio) expressRadio.checked = false;
+
+        checkoutModal.classList.add("open");
+        checkoutModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        updateCheckoutTotals();
+      }
+
+      function closeCheckout() {
+        checkoutModal.classList.remove("open");
+        checkoutModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll('input[name="checkoutDelivery"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          selectedDelivery = radio.value;
+          updateCheckoutTotals();
+        });
+      });
+
+      document.querySelectorAll("[data-checkout-plan]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const plan = button.dataset.checkoutPlan;
+          const price = button.dataset.checkoutPrice;
+          openCheckout(plan, price);
+        });
+      });
+
+      closeCheckoutTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", closeCheckout);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && checkoutModal.classList.contains("open")) {
+          closeCheckout();
+        }
+      });
+
+      checkoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!checkoutForm.checkValidity()) {
+          checkoutForm.reportValidity();
+          return;
+        }
+
+        const btn = checkoutForm.querySelector("button[type='submit']");
+        const originalText = btn.textContent;
+
+        btn.textContent = "Opening Flutterwave…";
+        btn.disabled = true;
+        checkoutStatus.className = "checkout-form-status";
+        checkoutStatus.textContent = "Please complete the secure payment in the popup window.";
+
+        setTimeout(() => {
+          startFlutterwaveCheckout();
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 300);
+      });
+
+      const FLUTTERWAVE_PUBLIC_KEY = "FLWPUBK_TEST-76e1b340f7c8790d1a8c83a44059000d-X";
+
+      function parseCurrencyAmount(rawValue) {
+        const amount = Number(String(rawValue).replace(/[^0-9.]/g, ""));
+        return Number.isFinite(amount) ? amount : 0;
+      }
+
+      function startFlutterwaveCheckout() {
+        const plan = checkoutPlan.textContent.trim();
+        const amount = parseCurrencyAmount(checkoutTotal.textContent);
+        const customerName = document.getElementById("checkoutName").value.trim();
+        const customerEmail = document.getElementById("checkoutEmail").value.trim();
+        const projectNotes = document.getElementById("checkoutNotes").value.trim();
+
+        if (!window.FlutterwaveCheckout) {
+          checkoutStatus.className = "checkout-form-status error";
+          checkoutStatus.textContent =
+            "Flutterwave is unavailable right now. Please refresh and try again.";
+          return;
+        }
+
+        if (!FLUTTERWAVE_PUBLIC_KEY || FLUTTERWAVE_PUBLIC_KEY.includes("xxxxxxxx")) {
+          checkoutStatus.className = "checkout-form-status error";
+          checkoutStatus.textContent =
+            "Add your live Flutterwave public key in index.html to enable payment.";
+          return;
+        }
+
+        const txRef = `idara-${plan.toLowerCase().replace(/\s+/g, "-")}-${Date.now()}`;
+        const deliveryLabel = selectedDelivery === "express" ? "Express" : "Standard";
+
+        window.FlutterwaveCheckout({
+          public_key: FLUTTERWAVE_PUBLIC_KEY,
+          tx_ref: txRef,
+          amount,
+          currency: "USD",
+          payment_options: "card,banktransfer,ussd",
+          customer: {
+            email: customerEmail,
+            name: customerName,
+            phone_number: "",
+          },
+          customizations: {
+            title: "Idara E-Business Hub",
+            description: `Payment for the ${plan} package (${deliveryLabel} delivery). Project notes: ${projectNotes || "Not provided yet."}`,
+            logo: "https://cdn-icons-png.flaticon.com/512/3359/3359186.png",
+          },
+          callback: function (response) {
+            const ref = response?.tx_ref || txRef;
+            checkoutStatus.className = "checkout-form-status success";
+            checkoutStatus.textContent = `Payment received successfully. Reference: ${ref}. Emy will contact you shortly.`;
+            checkoutForm.reset();
+            setTimeout(() => {
+              closeCheckout();
+              checkoutStatus.textContent = "";
+            }, 2600);
+          },
+          onclose: function () {
+            checkoutStatus.className = "checkout-form-status";
+            checkoutStatus.textContent = "Payment window closed. You can try again any time.";
+          },
+        });
+      }
 
       /* ---- Footer year ---- */
       document.getElementById("footerYear").textContent =

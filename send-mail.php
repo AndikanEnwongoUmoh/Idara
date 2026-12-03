@@ -13,7 +13,7 @@
  */
 
 // ✏️ EDIT HERE: Set the recipient email address
-define('RECIPIENT_EMAIL', 'bigdane2k@gmail.com');
+define('RECIPIENT_EMAIL', 'graphicstudyguides@gmail.com');
 define('RECIPIENT_NAME',  "Emy — Idara's Business Hub");
 
 // ✏️ EDIT HERE: "From" address shown in your inbox
