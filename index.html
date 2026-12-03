@@ -597,6 +597,27 @@
           .nav-toggle {
             display: flex;
           }
+          .nav-mobile {
+            display: flex;
+            max-height: 0;
+            overflow: hidden;
+            visibility: hidden;
+            transition:
+              max-height 0.4s var(--ease-luxury),
+              opacity 0.25s ease,
+              transform 0.35s ease,
+              visibility 0s linear 0.4s;
+          }
+          .nav-mobile.open {
+            max-height: calc(100vh - var(--nav-h));
+            overflow-y: auto;
+            visibility: visible;
+            transition:
+              max-height 0.4s var(--ease-luxury),
+              opacity 0.25s ease,
+              transform 0.35s ease,
+              visibility 0s;
+          }
         }
       }
 

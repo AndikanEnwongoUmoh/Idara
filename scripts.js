@@ -29,6 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const navMobile = document.getElementById("navMobile");
 
   if (navToggle && navMobile) {
+    const closeMobileNav = () => {
+      navMobile.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+
     navToggle.addEventListener("click", () => {
       const isOpen = navMobile.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
@@ -36,21 +42,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     navMobile.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navMobile.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", closeMobileNav);
     });
 
     document.addEventListener("click", (e) => {
       const target = e.target;
       if (!navbar || !navMobile) return;
       if (!navbar.contains(target) && !navMobile.contains(target)) {
-        navMobile.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
+        closeMobileNav();
       }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860) closeMobileNav();
     });
   }
 
