@@ -648,6 +648,10 @@
           max-width: 14ch;
           color: var(--c-primary);
         }
+        .hero-title .one-line {
+          display: inline-block;
+          white-space: nowrap;
+        }
         .hero-title em {
           font-style: italic;
           background: linear-gradient(

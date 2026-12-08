@@ -257,7 +257,8 @@
        LAYOUT LAYER
     ============================================= */
       @layer layout {
-        .container {
+        .container,
+        .container-one {
           width: 100%;
           max-width: 1200px;
           margin-inline: auto;
@@ -895,13 +896,14 @@
           gap: var(--space-md);
           flex-wrap: wrap;
           justify-content: center;
+          margin-top: 20%;
         }
         .about-stat {
           text-align: center;
           background: rgba(212, 175, 114, 0.07);
           border: 1px solid rgba(212, 175, 114, 0.18);
           border-radius: var(--radius-md);
-          padding: var(--space-sm) var(--space-md);
+          padding: var(--space-sm) var(--space-md) ;
           min-width: 100px;
         }
         .about-stat-num {
@@ -968,13 +970,13 @@
           position: absolute;
           inset: 0;
           border-radius: inherit;
-          padding: 1.5px;
+          padding: 2px;
           background: linear-gradient(
             135deg,
             var(--c-blush),
-            var(--c-blue),
             var(--c-gold-light),
-            var(--c-blush)
+            var(--c-blue),
+            var(--c-gold-light)
           );
           background-size: 300% 300%;
           -webkit-mask:
@@ -1006,10 +1008,8 @@
           transition: opacity 0.4s;
         }
         .service-card:hover {
-          transform: translateY(-8px) scale(1.01);
-          box-shadow:
-            var(--shadow-deep),
-            0 0 50px rgba(242, 212, 224, 0.2);
+          transform: scale(1.04);
+          box-shadow: var(--shadow-deep);
         }
         .service-card:hover::after {
           opacity: 0.15;
@@ -1395,6 +1395,7 @@
           content: "";
           position: absolute;
           inset: 0;
+          pointer-events: none;
           border-radius: inherit;
           padding: 2px;
           background: linear-gradient(
@@ -1417,6 +1418,10 @@
         .pricing-card:hover {
           transform: translateY(-6px);
           box-shadow: var(--shadow-deep);
+        }
+        .price-cell {
+        
+          color: var(--c-gold) !important;
         }
 
         .pricing-card-head {
@@ -1548,6 +1553,154 @@
             display: block;
           }
         }
+
+        .service-pricing {
+          background: linear-gradient(
+            180deg,
+            var(--c-bg),
+            var(--c-mist) 50%,
+            var(--c-bg)
+          );
+        }
+        .service-pricing .pricing-subheading {
+          color: var(--c-primary);
+          font-family: var(--font-serif);
+          font-size: 1.65rem;
+          margin: var(--space-2xl) 0 var(--space-md);
+          text-align: center;
+        }
+        .service-pricing-table-wrap {
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-soft);
+          overflow-x: auto;
+        }
+        .service-pricing .pricing-table {
+          min-width: 720px;
+        }
+        .service-pricing .price-cell {
+          color: var(--c-primary);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        @media (max-width: 767px) {
+          .service-pricing .pricing-table {
+            min-width: 0;
+            table-layout: fixed;
+          }
+          .service-pricing .pricing-table th,
+          .service-pricing .pricing-table td {
+            padding: 0.5rem 0.35rem;
+            font-size: 0.72rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+          }
+          .service-pricing .pricing-table th {
+            font-size: 0.74rem;
+          }
+          .service-pricing .pricing-table th:nth-child(1),
+          .service-pricing .pricing-table td:nth-child(1) {
+            width: 42%;
+          }
+          .service-pricing .pricing-table th:nth-child(2),
+          .service-pricing .pricing-table td:nth-child(2) {
+            width: 24%;
+          }
+          .service-pricing .pricing-table th:nth-child(3),
+          .service-pricing .pricing-table td:nth-child(3) {
+            width: 34%;
+          }
+          .service-pricing .price-cell {
+            white-space: normal;
+          }
+        }
+        .service-pricing .pricing-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+          gap: var(--space-md);
+        }
+        .service-pricing .service-package-card {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          height: 100%;
+          padding: var(--space-lg);
+          border: 1px solid rgba(212, 175, 114, 0.2);
+          border-radius: var(--radius-lg);
+          background: var(--c-white);
+          box-shadow: var(--shadow-soft);
+          transition: var(--transition);
+        }
+        .service-pricing .service-package-card:hover {
+          transform: translateY(-5px);
+          box-shadow: var(--shadow-deep);
+        }
+        .service-pricing .service-package-card h3 {
+          color: var(--c-primary);
+          font-family: var(--font-serif);
+          font-size: 1.45rem;
+          margin-bottom: var(--space-sm);
+        }
+        .service-pricing .service-package-price {
+          color: var(--c-gold-dark);
+          font-family: var(--font-serif);
+          font-size: clamp(1.45rem, 3vw, 2rem);
+          font-weight: 600;
+          line-height: 1.2;
+          margin-bottom: var(--space-sm);
+        }
+        .service-pricing .service-package-card p {
+          color: var(--c-text-muted);
+        }
+        .service-pricing .service-package-card form {
+          margin-top: auto;
+          padding-top: var(--space-md);
+          width: 100%;
+        }
+        .service-pricing .service-package-card > .btn,
+        .service-pricing .service-package-card form .btn {
+          justify-content: center;
+          width: 100%;
+        }
+        .service-pricing .notes {
+          margin-top: var(--space-xl);
+          padding: var(--space-lg);
+          border: 1px solid rgba(212, 175, 114, 0.2);
+          border-radius: var(--radius-lg);
+          background: rgba(255, 255, 255, 0.7);
+        }
+        .service-pricing .notes strong {
+          color: var(--c-primary);
+          font-family: var(--font-serif);
+          font-size: 1.2rem;
+        }
+        .service-pricing .notes ul {
+          display: grid;
+          gap: var(--space-xs);
+          list-style: disc;
+          margin-top: var(--space-sm);
+          padding-left: 1.25rem;
+        }
+        .service-pricing .paypal-section {
+          margin-top: var(--space-xl);
+          padding: var(--space-xl);
+          border-radius: var(--radius-lg);
+          background: var(--c-primary);
+          color: var(--c-white);
+          text-align: center;
+        }
+        .service-pricing .paypal-section h2 {
+          color: var(--c-gold);
+        }
+        .service-pricing .paypal-section p {
+          color: rgba(255, 255, 255, 0.82);
+        }
+        .service-pricing .paypal-section form {
+          margin-top: var(--space-md);
+        }
+        .service-pricing .paypal-section p:last-child {
+          margin-top: var(--space-md);
+        }
+
       }
 
       /* =============================================
@@ -1659,6 +1812,45 @@
        CONTACT SECTION
     ============================================= */
       @layer components {
+        #consultation {
+          padding-block: var(--space-3xl);
+          background: linear-gradient(
+            135deg,
+            rgba(214, 232, 240, 0.45),
+            rgba(242, 212, 224, 0.4)
+          );
+        }
+        .consult-section {
+          max-width: 900px;
+          margin-inline: auto;
+          padding: clamp(1.5rem, 5vw, 3.5rem);
+          border: 1px solid rgba(212, 175, 114, 0.25);
+          border-radius: var(--radius-xl);
+          background: rgba(255, 255, 255, 0.88);
+          box-shadow: var(--shadow-soft);
+          text-align: center;
+        }
+        .consult-section h2 {
+          color: var(--c-primary);
+          font-size: clamp(1.6rem, 4vw, 2.5rem);
+          line-height: 1.2;
+        }
+        .consult-section-lead {
+          margin: var(--space-sm) 0;
+          color: var(--c-primary);
+          font-size: clamp(1rem, 2.5vw, 1.2rem);
+          font-weight: 500;
+        }
+        .consult-section-copy {
+          max-width: 700px;
+          margin: 0 auto var(--space-lg);
+          color: var(--c-text-muted);
+        }
+        #consultation .btn-large {
+          padding: 1em 2.4em;
+          font-size: 1rem;
+        }
+
         #contact {
           position: relative;
           overflow: hidden;
@@ -2433,14 +2625,14 @@
         <div class="container nav-inner">
           <!--  Brand name -->
           <a href="#hero" class="nav-logo"
-            >Idara's <span>E-Business Hub</span></a
+            >Dara M <span>Global</span></a
           >
 
           <div class="nav-links" role="list">
             <a href="#about" role="listitem">About</a>
             <a href="#services" role="listitem">Services</a>
             <a href="./portfolio.html" role="listitem">Portfolio</a>
-            <a href="#pricing" role="listitem">Pricing</a>
+            <a href="#service-pricing" role="listitem">Pricing</a>
             <a href="#contact" role="listitem">Contact</a>
           </div>
 
@@ -2575,14 +2767,13 @@
 
             <!--  Hero headline -->
             <h1 class="hero-title">
-              Where <em>Ideas</em> Become<br />
-              Radiant <em>Resources</em>
+              Dara M<em> Global <br></em> <span class = "one-line">Turning Experience Into <em>Education</em></span>
+
             </h1>
 
             <!--  Hero tagline -->
             <p class="hero-tagline serif-italic">
-              I'm Emy — I create beautiful study guides, workbooks, ebooks &amp;
-              branding<br />
+              We transform knowledge, professional expertise, and ideas into structured educational resources, learning experiences, and opportunities.<br />
               materials that captivate, educate, and inspire.
             </p>
 
@@ -2594,70 +2785,6 @@
         </div>
       </section>
 
-      <!-- ==========================================
-     ABOUT SECTION
-=========================================== -->
-      <section id="about" class="section-pad" aria-label="About Emy">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-visual anim-hidden">
-              <div class="about-monogram" aria-hidden="true">
-                <span class="about-monogram-letter"
-                  ><img
-                    src="./images/FB_IMG_1771328728740.jpg"
-                    alt="Emy"
-                    style="border-radius: 50%"
-                /></span>
-              </div>
-              <div class="about-stats">
-                <!--  Update statistics -->
-                <div class="about-stat">
-                  <div class="about-stat-num">100+</div>
-                  <div class="about-stat-label">Projects Delivered</div>
-                </div>
-                <div class="about-stat">
-                  <div class="about-stat-num">6+</div>
-                  <div class="about-stat-label">Service Types</div>
-                </div>
-                <div class="about-stat">
-                  <div class="about-stat-num">★★★★★</div>
-                  <div class="about-stat-label">Client Satisfaction</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-text anim-hidden stagger-2">
-              <div class="label-tag" style="margin-bottom: 0.6em">
-                About Emy
-              </div>
-              <h2 class="head-1">
-                <span class="hi">Hi, I'm Emy!</span><br />Your Creative Partner
-                in Learning &amp; Branding
-              </h2>
-
-              <!--  Bio text -->
-              <p>
-                I specialize in educational design and branding — creating
-                engaging study guides, workbooks, ebooks, courses,and branding
-                resources that are clear, professional, and visually appealing.
-              </p>
-              <p style="margin-top: 0.75rem">
-                From children's books and devotional guides to planners,
-                packaging guides, nursing study materials, and course content —
-                I make content both impactful and easy to use.
-              </p>
-              <p style="margin-top: 0.75rem">
-                With experience across education and business, I transform ideas
-                into polished, creative resources that inspire and stand out.
-                Whether you're an educator, entrepreneur, student, or small
-                business owner, I bring your vision to life with heart and
-                precision.
-              </p>
-
-            
-          </div>
-        </div>
-      </section>
 
       <!-- ==========================================
      ABOUT SECTION
@@ -2675,11 +2802,12 @@
 
               <!--  Bio text -->
               <p>
-                Idara’s Ebusiness Hub is an educational publishing and design
-                studio founded by Emy Umoh. We create premium, visually engaging
-                study resources that make complex topics easier to understand,
-                remember, and apply - while transforming expert knowledge into
-                educational products that deliver real value to learners.
+               Dara M Global believes knowledge should not be confined to institutions or 
+               individual experience. It should be documented, developed, shared, and turned
+               into accessible learning resources that empower people and create opportunities. <br><br>
+               We work at the intersection of education, instructional design, educational publishing, digital
+               learning, and professional development. Our core mission is helping people turn what they know into
+               something they can teach, publish, share, or sell.
               </p>
               <h2 class="head-1">Brand promise:</h2>
               <p style="margin-top: 0.75rem">
@@ -2736,77 +2864,171 @@
 
           <div class="services-grid">
             <!--  Services list -->
-            <article
-              class="service-card anim-hidden stagger-1"
-              aria-label="Study Guides and Workbooks"
+          
+              <article
+              class="service-card anim-hidden stagger-2"
+              aria-label="Ebooks and Digital Resources"
             >
-              <div class="service-icon" aria-hidden="true">📚</div>
-              <h3>Study Guides, Workbooks &amp; Courses</h3>
-              <p>
-                Expertly written and beautifully designed study materials that
-                make complex topics clear, engaging, and memorable.
-              </p>
-            </article>
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-digital-educational-content-creation-study-guides-workbooks-flashcards.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Digital Educational Content Creation</h3>
+                  <p>
+                    Development of engaging, professionally designed educational
+                     and digital products for print, download and commercial sale.
+                      This includes study guides, flashcards, workbooks, planners, 
+                      practice question banks, cheat sheets, eBooks and other learning resources.
+                  </p>
+                </div>
+              </button>
+              </article>
+
+             <article
+              class="service-card anim-hidden stagger-2"
+              aria-label="Ebooks and Digital Resources"
+            >
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-educational-video-production-online-courses-voiceover-teaching-videos.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Video-Based Learning & Production</h3>
+                  <p>
+                   Creation of instructional video content, including
+                    video courses, voice-over presentations, explainer videos, demonstrations
+                     and teaching videos designed to communicate information effectively and support
+                      engaging learning experiences.
+                  </p>
+                </div>
+              </button>
+              </article>
 
             <article
               class="service-card anim-hidden stagger-2"
               aria-label="Ebooks and Digital Resources"
             >
-              <div class="service-icon" aria-hidden="true">💻</div>
-              <h3>Ebooks &amp; Digital Resources</h3>
-              <p>
-                Polished digital publications and learning resources that
-                captivate readers and deliver real value on any device.
-              </p>
-            </article>
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-training-and-onboarding-material-development-manuals-workshops.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Training & Onboarding Resources</h3>
+                  <p>
+                Development of structured training and employee onboarding materials that help organizations communicate processes, build skills
+                 and support effective knowledge transfer. Services include training manuals, employee handbooks, workshop materials, instructional 
+                 presentations and learning resources.
+                  </p>
+                </div>
+              </button>
+              </article>
 
             <article
-              class="service-card anim-hidden stagger-3"
-              aria-label="Branding and Identity Design"
+              class="service-card anim-hidden stagger-2"
+              aria-label="Ebooks and Digital Resources"
             >
-              <div class="service-icon" aria-hidden="true">✨</div>
-              <h3>Branding &amp; Identity Design</h3>
-              <p>
-                Cohesive brand identities that tell your story — from logos and
-                color palettes to complete brand style guides.
-              </p>
-            </article>
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-course-development-curriculum-design-instructional-design.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Course & Curriculum Development</h3>
+                  <p>
+                    End-to-end development of educational courses, from curriculum design and instructional planning
+                    to lesson development, PowerPoint presentations, video content, interactive learning activities, 
+                    assessments, downloadable resources and supporting course materials.
+                  </p>
+                </div>
+              </button>
+              </article>
+
 
             <article
-              class="service-card anim-hidden stagger-4"
-              aria-label="Children's Books and Devotional Guides"
+              class="service-card anim-hidden stagger-2"
+              aria-label="Ebooks and Digital Resources"
             >
-              <div class="service-icon" aria-hidden="true">🌸</div>
-              <h3>Children's Books &amp; Devotional Guides</h3>
-              <p>
-                Heartfelt, beautifully illustrated content designed to inspire,
-                nurture, and connect with young and spiritual audiences.
-              </p>
-            </article>
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-education-to-enterprise-digital-product-development-business-creation.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Education to Enterprise</h3>
+                  <p>
+                   Transforming knowledge, expertise and creative ideas into marketable educational products and 
+                   business opportunities. We help individuals and organizations develop, package and position their 
+                   knowledge into commercial products, digital offerings and business ventures, from initial concept to product development and launch.
+                  </p>
+                </div>
+              </button>
+              </article>
 
-            <article
-              class="service-card anim-hidden stagger-5"
-              aria-label="Planners and Packaging Design"
+           <article
+              class="service-card anim-hidden stagger-2"
+              aria-label="Ebooks and Digital Resources"
             >
-              <div class="service-icon" aria-hidden="true">🗓️</div>
-              <h3>Planners &amp; Packaging Design</h3>
-              <p>
-                Functional and gorgeous planners, organizers, and product
-                packaging that blend usability with striking aesthetics.
-              </p>
-            </article>
-
-            <article
-              class="service-card anim-hidden stagger-6"
-              aria-label="Nursing and Educational Study Materials"
-            >
-              <div class="service-icon" aria-hidden="true">🩺</div>
-              <h3>Nursing &amp; Educational Study Materials</h3>
-              <p>
-                Specialized, research-backed study resources crafted
-                specifically for nursing students and healthcare educators.
-              </p>
-            </article>
+              <button>
+                  <div class="portfolio-preview">
+                  <img
+                    src="./images/Our Services Images/dara-m-global-branding-creative-design-logo-design-brand-identity-merchandise.png"
+                    alt="Branded Dementia Care Flashcards presentation board"
+                    width="800"
+                    height="400"
+                
+                    loading="lazy"
+                  />
+                  </div>
+                <div class="portfolio-info">
+                  <br>
+                  <h3>Branding & Creative Design</h3>
+                  <p>
+                   Building distinctive brand identities through logo design, starter brand kits and
+                    visual identity development. We also conceptualize and design branded products and
+                    merchandise, including T-shirts, sweatshirts, notebooks, calendars, mugs, posters and stickers.
+                  </p>
+                </div>
+              </button>
+              </article>
           </div>
         </div>
       </section>
@@ -2818,9 +3040,7 @@
         <div class="container z1">
           <div class="section-header anim-hidden">
             <div class="label-tag" style="color: rgba(212, 175, 114, 0.7)">
-              Why Emy
-            </div>
-            <h2>The Idara's E-Business Hub Difference</h2>
+              Why Dara M Global?
             <p>
               When you work with me, you get more than beautiful design — you
               get a partner who truly cares about your outcome.
@@ -2925,521 +3145,123 @@
       <!-- ==========================================
      PRICING SECTION
 =========================================== -->
-      <section id="pricing" class="section-pad" aria-label="Pricing packages">
-        <div class="container">
-          <div class="section-header anim-hidden">
-            <div class="label-tag">Pricing</div>
-            <h2 class="head-2">
-              Invest in <em class="serif-italic">Excellence</em>
-            </h2>
-            <p>
-              Transparent, value-packed packages designed to meet you exactly
-              where you are.
-            </p>
-          </div>
+<section id="service-pricing" class="section-pad service-pricing" aria-label="Individual service and bundle pricing">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="head-2">Services &amp; Pricing</h2>
+      <p>Transparent pricing for educational content, design, and publishing support. All prices in USD.</p>
+    </div>
 
-          <!-- DESKTOP: Comparison Table -->
-          <div class="pricing-table-wrap anim-hidden">
-            <table class="pricing-table" aria-label="Pricing comparison table">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <!-- Package names & prices -->
-                  <th scope="col">
-                    Basic<br />
-                    <span class="pkg-price">US$231</span>
-                  </th>
-                  <th scope="col" class="pkg-popular">
-                    Standard <span class="pkg-popular-badge">Most Popular</span
-                    ><br />
-                    <span class="pkg-price">US$2,550</span>
-                  </th>
-                  <th scope="col">
-                    Premium<br />
-                    <span class="pkg-price">US$4,080</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Scope</td>
-                  <td>Single topic or chapter</td>
-                  <td>Up to 15 topics/chapters</td>
-                  <td>Up to 25 topics/chapters</td>
-                </tr>
-                <tr>
-                  <td>Proofreading &amp; Editing</td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Additional Research</td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>References &amp; Citations</td>
-                  <td>
-                    <span class="feat-cross" aria-label="Not included">✗</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Style Guide Formatted</td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                  <td>
-                    <span class="feat-check" aria-label="Included">✓</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Words Included</td>
-                  <td>10,000</td>
-                  <td>20,000</td>
-                  <td>25,000</td>
-                </tr>
-                <tr>
-                  <td>Technical Illustrations</td>
-                  <td>30</td>
-                  <td>50</td>
-                  <td>120</td>
-                </tr>
-                <tr>
-                  <td>Revisions</td>
-                  <td>3</td>
-                  <td>Unlimited</td>
-                  <td>Unlimited</td>
-                </tr>
-                <tr>
-                  <td>Standard Delivery</td>
-                  <td>14 days</td>
-                  <td>21 days</td>
-                  <td>21 days</td>
-                </tr>
-                <tr>
-                  <td>Express Delivery</td>
-                  <td>
-                    7 days
-                    <span style="color: var(--c-gold); font-size: 0.82rem"
-                      >(+US$120)</span
-                    >
-                  </td>
-                  <td>
-                    14 days
-                    <span style="color: var(--c-gold); font-size: 0.82rem"
-                      >(+US$200)</span
-                    >
-                  </td>
-                  <td>
-                    14 days
-                    <span style="color: var(--c-gold); font-size: 0.82rem"
-                      >(+US$500)</span
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-outline"
-                      data-checkout-plan="Basic"
-                      data-checkout-price="US$231"
-                      style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                    >
-                      Get Started →
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-gold"
-                      data-checkout-plan="Standard"
-                      data-checkout-price="US$2,550"
-                      style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                    >
-                      Get Started →
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-primary"
-                      data-checkout-plan="Premium"
-                      data-checkout-price="US$4,080"
-                      style="font-size: 0.82rem; padding: 0.6em 1.3em"
-                    >
-                      Get Started →
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+    <h3 class="pricing-subheading">Individual Services</h3>
+    <div class="service-pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Price (USD)</th>
+            <th>Pricing Model</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Study Guide Writing &amp; Development</td><td class="price-cell">$75 per chapter</td><td>May vary by length and complexity</td></tr>
+          <tr><td>Course Content Development</td><td class="price-cell">$15/hour</td><td>Hourly (time tracked)</td></tr>
+          <tr><td>Curriculum Design</td><td class="price-cell">$250</td><td>Per curriculum</td></tr>
+          <tr><td>Learning Objectives &amp; Lesson Planning</td><td class="price-cell">$100</td><td>Per lesson/module</td></tr>
+          <tr><td>Training Manual Development</td><td class="price-cell">Starting at $150</td><td>Varies by scope</td></tr>
+          <tr><td>Instructor Guide Development</td><td class="price-cell">Starting at $100</td><td>Varies by scope</td></tr>
+          <tr><td>Student Workbook Creation</td><td class="price-cell">Starting at $120</td><td>Varies by length</td></tr>
+          <tr><td>Practice Questions &amp; Assessments</td><td class="price-cell">$35</td><td>Per 20 questions</td></tr>
+          <tr><td>Flashcard Development</td><td class="price-cell">$150</td><td>Per set of 50 flashcards</td></tr>
+          <tr><td>Book &amp; Workbook Layout Design</td><td class="price-cell">Starting at $100</td><td>Per project</td></tr>
+          <tr><td>Presentation Slide Deck Design</td><td class="price-cell">$100</td><td>Up to 30 slides</td></tr>
+          <tr><td>Educational Product Branding</td><td class="price-cell">$150</td><td>Brand package</td></tr>
+          <tr><td>Cover Design</td><td class="price-cell">$40</td><td>Per cover</td></tr>
+          <tr><td>Product Mockups</td><td class="price-cell">$25</td><td>Per mockup</td></tr>
+          <tr><td>Amazon KDP Formatting</td><td class="price-cell">$75</td><td>Per book</td></tr>
+          <tr><td>Etsy Digital Product Setup</td><td class="price-cell">$50</td><td>Per product</td></tr>
+          <tr><td>Course Formatting &amp; Upload Support</td><td class="price-cell">$75</td><td>Per course/platform</td></tr>
+          <tr><td>Digital Product Packaging</td><td class="price-cell">$40</td><td>Per product</td></tr>
+          <tr><td>Print-Ready File Preparation</td><td class="price-cell">Custom Quote</td><td>Price varies</td></tr>
+          <tr><td>Amazon Marketing &amp; Optimization</td><td class="price-cell">$100</td><td>Per product</td></tr>
+          <tr><td>Etsy Marketing &amp; SEO Optimization</td><td class="price-cell">$100</td><td>Per product</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-          <!-- MOBILE: Card Layout -->
-          <div class="pricing-cards" aria-label="Pricing packages as cards">
-            <!-- Basic Card -->
-            <div class="pricing-card anim-hidden stagger-1">
-              <div class="pricing-card-head">
-                <h3>Basic</h3>
-                <!--  Prices -->
-                <div class="price">US$231</div>
-                <div class="scope">Single topic or chapter</div>
-              </div>
-              <div class="pricing-card-body">
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Proofreading &amp; Editing</span
-                  ><span class="feat-check" aria-label="Included">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Additional Research</span
-                  ><span class="feat-check" aria-label="Included">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >References &amp; Citations</span
-                  ><span class="feat-cross" aria-label="Not included">✗</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Style Guide Formatted</span
-                  ><span class="feat-check" aria-label="Included">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Words</span
-                  ><span class="pricing-feature-value">10,000</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Illustrations</span
-                  ><span class="pricing-feature-value">30</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Revisions</span
-                  ><span class="pricing-feature-value">3</span>
-                </div>
-
-                <fieldset class="delivery-toggle">
-                  <legend class="head-2">Delivery</legend>
-                  <div class="delivery-opts">
-                    <input
-                      type="radio"
-                      name="delivery-basic"
-                      id="std-basic"
-                      value="standard"
-                      checked
-                    />
-                    <label for="std-basic">Standard (14 days)</label>
-                    <input
-                      type="radio"
-                      name="delivery-basic"
-                      id="exp-basic"
-                      value="express"
-                    />
-                    <label for="exp-basic">Express (7 days +$120)</label>
-                  </div>
-                </fieldset>
-              </div>
-              <div class="pricing-cta">
-                <button
-                  type="button"
-                  class="btn btn-outline"
-                  data-checkout-plan="Basic"
-                  data-checkout-price="US$231"
-                >
-                  Get Started →
-                </button>
-              </div>
-            </div>
-
-            <!-- Standard Card (Popular) -->
-            <div class="pricing-card popular anim-hidden stagger-2">
-              <div class="pricing-card-head">
-                <div class="popular-badge">★ Most Popular</div>
-                <h3>Standard</h3>
-                <div class="price">US$2,550</div>
-                <div class="scope">Up to 15 topics/chapters</div>
-              </div>
-              <div class="pricing-card-body">
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Proofreading &amp; Editing</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Additional Research</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >References &amp; Citations</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Style Guide Formatted</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Words</span
-                  ><span class="pricing-feature-value">20,000</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Illustrations</span
-                  ><span class="pricing-feature-value">50</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Revisions</span
-                  ><span class="pricing-feature-value">Unlimited</span>
-                </div>
-
-                <fieldset class="delivery-toggle">
-                  <legend class="head-2">Delivery</legend>
-                  <div class="delivery-opts">
-                    <input
-                      type="radio"
-                      name="delivery-prem"
-                      id="std-prem"
-                      value="standard"
-                      checked
-                    />
-                    <label for="std-std">Standard (21 days)</label>
-                    <input
-                      type="radio"
-                      name="delivery-std"
-                      id="exp-prem"
-                      value="express"
-                    />
-                    <label for="exp-std">Express (14 days +$200)</label>
-                  </div>
-                </fieldset>
-              </div>
-              <div class="pricing-cta">
-                <button
-                  type="button"
-                  class="btn btn-gold"
-                  data-checkout-plan="Standard"
-                  data-checkout-price="US$2,550"
-                >
-                  Get Started →
-                </button>
-              </div>
-            </div>
-
-            <!-- Premium Card -->
-            <div class="pricing-card anim-hidden stagger-3">
-              <div class="pricing-card-head">
-                <h3>Premium</h3>
-                <div class="price">US$4,080</div>
-                <div class="scope">Up to 25 topics/chapters</div>
-              </div>
-              <div class="pricing-card-body">
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Proofreading &amp; Editing</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Additional Research</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >References &amp; Citations</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label"
-                    >Style Guide Formatted</span
-                  ><span class="feat-check">✓</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Words</span
-                  ><span class="pricing-feature-value">25,000</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Illustrations</span
-                  ><span class="pricing-feature-value">120</span>
-                </div>
-                <div class="pricing-feature">
-                  <span class="pricing-feature-label">Revisions</span
-                  ><span class="pricing-feature-value">Unlimited</span>
-                </div>
-
-                <fieldset class="delivery-toggle">
-                  <legend class="head-2">Delivery</legend>
-                  <div class="delivery-opts">
-                    <input
-                      type="radio"
-                      name="delivery-prem"
-                      id="std-prem"
-                      value="standard"
-                      checked
-                    />
-                    <label for="std-prem">Standard (21 days)</label>
-                    <input
-                      type="radio"
-                      name="delivery-prem"
-                      id="exp-prem"
-                      value="express"
-                    />
-                    <label for="exp-prem">Express (14 days +$500)</label>
-                  </div>
-                </fieldset>
-              </div>
-              <div class="pricing-cta">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  data-checkout-plan="Premium"
-                  data-checkout-price="US$4,080"
-                >
-                  Get Started →
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!--  Pricing note -->
-          <p class="pricing-note">
-            ✦ Pricing may vary depending on project scope. Contact Emy for a
-            custom quote.
-          </p>
-          <p class="pricing-note">
-            Need flexibility? I also offer an hourly rate of <span class="head-2">$20/hr</span> ideal for long term
-            projects, ongoing content creation, or retainer arrangements. Reach
-            out to discuss your needs and find the perfect fit.
-          </p>
-        </div>
-      </section>
-
-      <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
-        <div class="checkout-backdrop" data-close-checkout></div>
-        <div
-          class="checkout-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="checkoutTitle"
-        >
-          <button
-            type="button"
-            class="checkout-close"
-            aria-label="Close checkout"
-            data-close-checkout
-          >
-            ×
-          </button>
-
-          <div class="checkout-header">
-            <div class="label-tag">Secure Checkout</div>
-            <h3 id="checkoutTitle">Complete your order</h3>
-            <p>Tell Emy a little about your project and let’s get started.</p>
-          </div>
-
-          <div class="checkout-layout">
-            <aside class="checkout-summary" aria-label="Selected package summary">
-              <p class="summary-label">Selected package</p>
-              <div class="summary-plan">
-                <strong id="checkoutPlan">Standard</strong>
-                <span id="checkoutPrice">US$2,550</span>
-              </div>
-              <ul class="summary-list">
-                <li>Custom project consultation</li>
-                <li>Brand-aligned design direction</li>
-                <li>Professional drafting and editing</li>
-                <li>Delivery timeline tailored to your brief</li>
-              </ul>
-            </aside>
-
-            <form id="checkoutForm" class="checkout-form" novalidate>
-              <div class="checkout-field">
-                <label for="checkoutName">Full name</label>
-                <input id="checkoutName" name="name" type="text" required />
-              </div>
-
-              <div class="checkout-field">
-                <label for="checkoutEmail">Email address</label>
-                <input id="checkoutEmail" name="email" type="email" required />
-              </div>
-
-              <div class="checkout-field">
-                <label for="checkoutType">Project type</label>
-                <select id="checkoutType" name="projectType">
-                  <option>Workbook</option>
-                  <option>Study guide</option>
-                  <option>Devotional</option>
-                  <option>Planner</option>
-                  <option>Brand kit</option>
-                  <option>Custom project</option>
-                </select>
-              </div>
-
-              <div class="checkout-field">
-                <label>Delivery speed</label>
-                <div class="checkout-delivery-toggle" aria-label="Delivery speed selection">
-                  <label class="delivery-option">
-                    <input
-                      type="radio"
-                      name="checkoutDelivery"
-                      value="standard"
-                      checked
-                    />
-                    <span>Standard</span>
-                  </label>
-                  <label class="delivery-option">
-                    <input type="radio" name="checkoutDelivery" value="express" />
-                    <span>Express</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="checkout-field">
-                <label for="checkoutNotes">Project details</label>
-                <textarea
-                  id="checkoutNotes"
-                  name="notes"
-                  placeholder="Tell me about your goals, target audience, and timeline..."
-                  required
-                ></textarea>
-              </div>
-
-              <div class="checkout-total">
-                <span>Total</span>
-                <strong id="checkoutTotal">US$2,550</strong>
-              </div>
-
-              <button type="submit" class="btn btn-gold checkout-submit">
-                Place project request
-              </button>
-              <p id="checkoutFormStatus" class="checkout-form-status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
+    <h3 class="pricing-subheading">Bundle Packages</h3>
+    <div class="pricing-grid">
+      <div class="service-package-card">
+        <h3>Starter Launch</h3>
+        <div class="service-package-price">$800</div>
+        <p>Study guide writing, professional layout design, cover design, workbook formatting, Amazon KDP or Etsy-ready files.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="emasharr97@gmail.com">
+          <input type="hidden" name="item_name" value="Dara M Global - Starter Launch Package">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="amount" value="800">
+          <button type="submit" class="btn btn-primary">Pay $800 via PayPal</button>
+        </form>
       </div>
+      <div class="service-package-card">
+        <h3>Course Creator</h3>
+        <div class="service-package-price">From $500 + $15/hr</div>
+        <p>Course content development, curriculum design, workbook, presentation slides, platform formatting and upload support.</p>
+        <a href="#contact" class="btn btn-outline">Request Quote</a>
+      </div>
+      <div class="service-package-card">
+        <h3>Educational Publishing Suite</h3>
+        <div class="service-package-price">$1,100</div>
+        <p>Complete educational product creation, branding, design, formatting, publishing support, and marketplace-ready assets.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="emasharr97@gmail.com">
+          <input type="hidden" name="item_name" value="Dara M Global - Educational Publishing Suite">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="amount" value="1100">
+          <button type="submit" class="btn btn-primary">Pay $1,100 via PayPal</button>
+        </form>
+      </div>
+      <div class="service-package-card">
+        <h3>Marketplace Launch Add-on</h3>
+        <div class="service-package-price">$170</div>
+        <p>Amazon marketing and optimization + Etsy marketing and SEO optimization for one product.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="emasharr97@gmail.com">
+          <input type="hidden" name="item_name" value="Dara M Global - Marketplace Launch Add-on">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="amount" value="170">
+          <button type="submit" class="btn btn-primary">Pay $170 via PayPal</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="notes">
+      <strong>Notes</strong>
+      <ul>
+        <li>All prices are listed in USD.</li>
+        <li>Study guide writing is priced per chapter and may vary depending on research requirements, content depth, and chapter length.</li>
+        <li>Course content development is billed hourly at $15/hour, with time tracked throughout the project.</li>
+        <li>Projects with specialized requirements or larger scopes (such as certification programs, textbooks, or multi-course academies) are quoted individually.</li>
+        <li>Course formatting and upload support is available for platforms including Udemy, Moodle, Mighty Networks, Thinkific, Teachable, Kajabi, LearnWorlds, Podia, and Skillshare.</li>
+      </ul>
+    </div>
+
+    <div class="paypal-section">
+      <h2>Pay Securely with PayPal</h2>
+      <p>Use the buttons above for packages, or pay a custom amount after we agree on scope.</p>
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="emasharr97@gmail.com">
+        <input type="hidden" name="item_name" value="Dara M Global - Custom Project">
+        <input type="hidden" name="currency_code" value="USD">
+        <button type="submit" class="btn btn-gold">Pay Custom Amount via PayPal</button>
+      </form>
+      <p>Prefer to discuss first? Email emasharr97@gmail.com</p>
+    </div>
+  </div>
+</section>
 
       <!-- ==========================================
      TESTIMONIALS SECTION
@@ -3538,10 +3360,95 @@
         </div>
       </section>
 
+            <!-- ==========================================
+     ABOUT SECTION
+=========================================== -->
+      <section id="about" class="section-pad" aria-label="About Emy">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-visual anim-hidden">
+              <div class="about-monogram" aria-hidden="true">
+                <span class="about-monogram-letter"
+                  ><img
+                    src="./images/founder.png"
+                    alt="Emy"
+                    style="border-radius: 50%"
+                /></span>
+              </div>
+              <div class="about-stats">
+                <!--  Update statistics -->
+                <div class="about-stat">
+                  <div class="about-stat-num">100+</div>
+                  <div class="about-stat-label">Projects Delivered</div>
+                </div>
+                <div class="about-stat">
+                  <div class="about-stat-num">6+</div>
+                  <div class="about-stat-label">Service Types</div>
+                </div>
+                <div class="about-stat">
+                  <div class="about-stat-num">★★★★★</div>
+                  <div class="about-stat-label">Client Satisfaction</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-text anim-hidden stagger-2">
+              <div class="label-tag" style="margin-bottom: 0.6em">
+                About The Founder
+              </div>
+              <h2 class="head-1">
+                <span class="hi">Ememabasi Umoh (Emy)</span><br />
+               <span style="font-weight: 400; font-size: 1.2rem; color: var(--clr-accent)"> Researcher · Educational Content Developer · Instructional Design Specialist · Entrepreneur</span>
+              </h2>
+
+              <!--  Bio text -->
+              <p>
+               With a background in Biomedical Science (Medical Microbiology) and years of experience developing 
+               professional examination materials, Emy transforms complex information into organised, accessible,
+               and engaging learning resources.
+              </p>
+              <p style="margin-top: 0.75rem">
+                She is passionate about helping professionals recognise that their expertise can become
+                 books, courses, and educational businesses. Through Dara M Global and Idara’s eBusiness
+                 Hub, she builds pathways between knowledge and opportunity.
+              </p>
+              <p style="margin-top: 0.75rem">
+                With experience across education and business, Emy transforms ideas
+                into polished, creative resources that inspire and stand out.
+                Whether you're an educator, entrepreneur, student, or small
+                business owner, she brings your vision to life with heart and
+                precision.
+              </p>
+
+            
+          </div>
+        </div>
+      </section>
+
       <!-- ==========================================
      CONTACT SECTION
 =========================================== -->
+<section id="consultation" aria-label="Free consultation">
+  <div class="container-one">
+    <div class="consult-section">
+      <h2>FREE 30-MINUTE ZOOM CONSULTATION</h2>
+      <p class="consult-section-lead">Book your first consultation today!</p>
+      <p class="consult-section-copy">
+        Let's discuss your project, learning objectives, target audience, and
+        design requirements.
+      </p>
+      <a
+        href="#contact"
+        class="btn btn-gold btn-large"
+      >
+        Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
       <section id="contact" class="section-pad" aria-label="Contact Emy">
+        
         <div class="container z1">
           <div class="section-header anim-hidden">
             <div class="label-tag" style="color: rgba(212, 175, 114, 0.7)">
